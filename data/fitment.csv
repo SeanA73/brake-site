@@ -1,0 +1,35 @@
+part_number,make,model,year_from,year_to,engine
+BP-1001,Toyota,Corolla,2013,2018,1.6 / 1.8
+BP-1001,Toyota,Corolla,2019,2024,1.6 / 1.8 / 2.0
+BP-1002,Toyota,Corolla,2019,2024,All
+BP-1002,Toyota,C-HR,2017,2023,1.2T / 1.8 Hybrid
+BP-1101,Toyota,Camry,2018,2024,2.5 / 3.5
+BP-1101,Lexus,ES,2019,2024,2.5 / 3.5
+BP-1102,Hyundai,Elantra,2016,2020,1.6 / 2.0
+BP-1102,Kia,Cerato,2019,2023,1.6 / 2.0
+BP-1102,Hyundai,Tucson,2016,2021,2.0 / 2.4
+BP-1103,Toyota,Camry,2018,2024,All
+BP-1201,Volkswagen,Golf,2013,2020,2.0 TSI (GTI)
+BP-1201,Audi,A3,2013,2020,1.8 / 2.0 TFSI
+BP-1202,Volkswagen,Golf,2013,2020,2.0 TSI (GTI)
+BP-1301,Toyota,Hilux,2016,2024,2.4 D / 2.8 D / 2.7
+BP-1301,Toyota,Fortuner,2016,2024,2.7 / 2.8 D
+BP-1302,Toyota,Land Cruiser,2008,2021,4.0 / 4.6 / 4.5 D
+BP-1302,Lexus,LX,2008,2021,5.7
+BP-1303,Nissan,Patrol,2010,2024,4.0 / 5.6
+BD-2001,Toyota,Corolla,2013,2024,All
+BD-2002,Toyota,Corolla,2019,2024,All
+BD-2002,Toyota,C-HR,2017,2023,All
+BD-2101,Toyota,Camry,2018,2024,2.5 / 3.5
+BD-2101,Lexus,ES,2019,2024,2.5 / 3.5
+BD-2102,Hyundai,Elantra,2016,2020,1.6 / 2.0
+BD-2102,Kia,Cerato,2019,2023,1.6 / 2.0
+BD-2102,Hyundai,Tucson,2016,2021,2.0 / 2.4
+BD-2103,Toyota,Camry,2018,2024,All
+BD-2201,Volkswagen,Golf,2013,2020,2.0 TSI (GTI)
+BD-2201,Audi,A3,2013,2020,1.8 / 2.0 TFSI
+BD-2301,Toyota,Hilux,2016,2024,All
+BD-2301,Toyota,Fortuner,2016,2024,All
+BD-2302,Toyota,Land Cruiser,2008,2021,All
+BD-2302,Lexus,LX,2008,2021,5.7
+BD-2303,Nissan,Patrol,2010,2024,All

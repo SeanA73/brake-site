@@ -1,0 +1,17 @@
+country,name,city,type,phone,whatsapp,lat,lng
+Lebanon,[Distributor name],Beirut,main,[+961 0 000 000],[9610000000],33.8938,35.5018
+Lebanon,[Retailer name],Tripoli,retail,[+961 0 000 000],[9610000000],34.4367,35.8497
+Lebanon,[Retailer name],Sidon,retail,[+961 0 000 000],[9610000000],33.5571,35.3729
+UAE,[Distributor name],Dubai,main,[+971 0 000 0000],[97100000000],25.2048,55.2708
+UAE,[Retailer name],Sharjah,retail,[+971 0 000 0000],[97100000000],25.3463,55.4209
+UAE,[Retailer name],Abu Dhabi,retail,[+971 0 000 0000],[97100000000],24.4539,54.3773
+Saudi Arabia,[Distributor name],Riyadh,main,[+966 00 000 0000],[966000000000],24.7136,46.6753
+Saudi Arabia,[Retailer name],Jeddah,retail,[+966 00 000 0000],[966000000000],21.4858,39.1925
+Saudi Arabia,[Retailer name],Dammam,retail,[+966 00 000 0000],[966000000000],26.4207,50.0888
+Iraq,[Distributor name],Baghdad,main,[+964 000 000 0000],[9640000000000],33.3152,44.3661
+Iraq,[Retailer name],Erbil,retail,[+964 000 000 0000],[9640000000000],36.1911,44.0092
+Iraq,[Retailer name],Basra,retail,[+964 000 000 0000],[9640000000000],30.5085,47.7804
+Jordan,[Distributor name],Amman,main,[+962 0 000 0000],[96200000000],31.9539,35.9106
+Jordan,[Retailer name],Irbid,retail,[+962 0 000 0000],[96200000000],32.5556,35.8500
+Egypt,[Distributor name],Cairo,main,[+20 000 000 0000],[200000000000],30.0444,31.2357
+Egypt,[Retailer name],Alexandria,retail,[+20 000 000 0000],[200000000000],31.2001,29.9187
