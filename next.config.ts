@@ -3,11 +3,15 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 
 const nextConfig: NextConfig = {
+  distDir: process.env.BRAKE_BUILD_DIR || ".next",
   turbopack: { root: path.dirname(fileURLToPath(import.meta.url)) },
   poweredByHeader: false,
   experimental: { serverActions: { bodySizeLimit: "25mb" } },
   async redirects() {
-    return [{ source: "/", destination: "/en", permanent: false }];
+    return [
+      { source: "/", destination: "/en", permanent: false },
+      { source: "/products", destination: "/en/products", permanent: false },
+    ];
   },
   async headers() {
     return [{

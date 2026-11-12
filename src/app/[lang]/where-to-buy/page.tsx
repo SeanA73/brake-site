@@ -20,7 +20,7 @@ export default async function Where({ params, searchParams }: Props) {
   const cl = (c: string) => (t("c." + c) === "c." + c ? c : t("c." + c));
   return (
     <>
-      <PageHead video lang={lang} t={t} title={t("where.title")} sub={t("where.sub")} />
+      <PageHead lang={lang} t={t} title={t("where.title")} sub={t("where.sub")} />
       <section className="section light"><div className="wrap">
         <div style={{ marginBottom: 24 }}>
           <LinkPills label="Country" current={country} href={(c) => `/${lang}/where-to-buy?country=${encodeURIComponent(c)}`} items={countries.map((c) => [c, cl(c)])} />

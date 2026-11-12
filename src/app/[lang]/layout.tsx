@@ -38,14 +38,14 @@ export default async function LangLayout({ children, params }: { children: React
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(org) }} />
       </head>
       <body className="site" style={accentVars(CONFIG.accent) as React.CSSProperties}>
-        <Header lang={lang} brand={CONFIG.brand} logo={CONFIG.logo}
-          labels={{ menu: t("nav.menu"), quote: t("nav.quote"), lang: t("nav.lang"), products: t("nav.products") }}
+        <Header lang={lang} brand={CONFIG.brand} logo={CONFIG.logo} phone={CONFIG.phone} email={CONFIG.supportEmail}
+          labels={{ menu: t("nav.menu"), main: t("nav.main"), skip: t("nav.skip"), quote: t("nav.quote"), lang: t("nav.lang"), products: t("nav.products"), standards: t("topbar.standards"), support: t("topbar.support"), fitment: t("topbar.fitment"), home: t("nav.home"), about: t("nav.about"), contact: t("nav.contact"), more: t("nav.more"), search: t("nav.search"), searchButton: t("nav.search.button") }}
           products={[[L("/products?cat=pads"), t("nav.pads")], [L("/products?cat=discs"), t("nav.discs")], [L("/products?cat=pads&seg=suv"), t("nav.heavy")], [L("/products?cat=pads&line=Sport"), t("nav.sport")]]}
           nav={[["part-finder", t("nav.finder")], ["technology", t("nav.tech")], ["where-to-buy", t("nav.where")], ["distributors", t("nav.dist")], ["authenticity", t("nav.auth")]]} />
         <main id="main" tabIndex={-1}>{children}</main>
         <footer className="footer">
           <div className="wrap">
-            <div className="fcols">
+            <div className="fcols br-footer-cols">
               <div>
                 <Link className="logo" href={L("")} aria-label={`${CONFIG.brand} home`}><Logo brand={CONFIG.brand} src={CONFIG.logo} /></Link>
                 <p className="f-tag">{t("ft.desc")}</p>
@@ -78,6 +78,11 @@ export default async function LangLayout({ children, params }: { children: React
                 <li><Icon name="mail" /><a href={`mailto:${CONFIG.email}`}>{CONFIG.email}</a></li>
                 <li><Link className="f-quote" href={L("/quote")}>{t("nav.quote")} <Icon name="arrow" className="flip" /></Link></li>
               </ul></div>
+              <div className="br-footer-help"><h2 className="f-h">{t("ft.help.title")}</h2>
+                <p>{t("ft.help.text")}</p>
+                <Link className="br-footer-help-main" href={L("/part-finder")}>{t("ft.help.find")}<Icon name="search" /></Link>
+                <Link className="br-footer-help-secondary" href={L("/quote")}>{t("ft.help.quote")}<Icon name="arrow" className="flip" /></Link>
+              </div>
             </div>
             <div className="fbottom">
               <span>&copy; {new Date().getFullYear()} {CONFIG.brand}. {t("ft.rights")}</span>

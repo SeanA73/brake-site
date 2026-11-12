@@ -14,7 +14,7 @@ export default async function Distributors({ params }: LangParams) {
   const ben: [string, string][] = [["ben.1", "map"], ["ben.2", "megaphone"], ["ben.3", "book"], ["ben.4", "layers"]];
   return (
     <>
-      <PageHead video lang={lang} t={t} title={t("dist.title")} sub={t("dist.sub")} />
+      <PageHead lang={lang} t={t} title={t("dist.title")} sub={t("dist.sub")} />
       <section className="section light"><div className="wrap two-col wide">
         <div className="grid">{ben.map(([k, ic]) => <div key={k} className="card ben-card"><span className="ico"><Icon name={ic} /></span><div><h3>{t(k)}</h3><p>{t(k + "d")}</p></div></div>)}</div>
         <div>

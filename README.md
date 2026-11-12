@@ -3,7 +3,7 @@
 A multilingual (English / Arabic right-to-left / French) product catalogue and lead-generation site with an admin panel.
 No shop, cart or prices: visitors find the right part, then send an inquiry or contact a distributor.
 
-**Design:** Brake Solutions theme matching the Figma site (black + yellow `#FFC20E`, Montserrat / Cairo). All theme styles are in `src/app/theme.css`; change `--accent` there to recolour the site.
+**Design:** Bravero dark theme with yellow `#FEDC06` accents (Montserrat / Cairo). All theme styles are in `src/app/theme.css`; change `--accent` there to recolour the site.
 
 **Stack:** Next.js 16 (React 19, server-rendered pages) · PostgreSQL (Supabase or self-hosted) · Nodemailer (SMTP) · plain CSS.
 
@@ -124,8 +124,8 @@ src/app/api/           inquiry + authenticity endpoints
 src/lib/catalogue.ts   catalogue queries, search, matching, CSV import
 src/lib/i18n.ts        all EN / FR / AR interface text
 src/app/globals.css    base layout styles
-src/app/theme.css      Brake Solutions look (colours, fonts, hero, globe video, cards)
-public/media/          globe network video (1600px + 960px for phones) and its poster frame
+src/app/theme.css      Bravero look (colours, fonts, hero, regional map, cards)
+public/media/          legacy globe video files (no longer used by the public pages)
 public/images/         hero caliper image and social-share image
 src/components/Logo.tsx  logo mark (SVG) — replace with the final artwork if needed
 db/schema.sql          database tables
