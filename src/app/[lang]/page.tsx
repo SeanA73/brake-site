@@ -32,7 +32,7 @@ export default async function Home({ params }: LangParams) {
           <Link className="btn btn-red" href={L("/part-finder")}>{t("btn.find")}<Icon name="chevron" className="flip" /></Link>
           <Link className="btn btn-outline" href={L("/products")}>{t("range.all")}<Icon name="chevron" className="flip" /></Link>
         </div>
-      </div><div className="br-hero-image"><img src="/images/bravero-brake-hero.jpeg" alt={t("hero.image.alt")} /></div></div>
+      </div><div className="br-hero-image"><img src="/images/bravero-brake-cutout.png" alt={t("hero.image.alt")} width={1313} height={1198} fetchPriority="high" /></div></div>
     </section>
     <section className="bs-finder"><div className="wrap">
       <VehicleSearch lang={lang} tree={tree} variant="quick" labels={{ ...searchLabels(t), title: t("qf.title"), hint: t("qf.hint") }} />
