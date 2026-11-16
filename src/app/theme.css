@@ -590,9 +590,13 @@ body.site{--bg:#f6f7f8;--card:#fff;--line:#dfe3e7;--text:#20252a;--muted:#5b6570
 @keyframes regional-drift{from{transform:scale(1)}to{transform:scale(1.025)}}
 .site .br-region .region-pin::before{animation-duration:5s}
 .site .br-region .regional-map.is-paused .region-pin::before{animation-play-state:paused}
-.site .br-home-about{background:#fff;color:var(--text)}
+.site .br-home-about{background:#151719;color:#fff}
+.site .br-home-about .h2{color:#fff}
+.site .br-home-about .eyebrow-line{color:var(--accent)}
 .site .br-home-about-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(30px,6vw,90px);align-items:center}
-.site .br-home-about p:not(.eyebrow-line){color:var(--muted);max-width:55ch}
+.site .br-home-about p:not(.eyebrow-line){color:#d4d8dd;max-width:55ch}
+.site .br-home-about .btn-dark{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+.site .br-home-about .btn-dark:hover{background:var(--accent-hover);border-color:var(--accent-hover)}
 .site .br-home-about-visual{min-height:310px;display:grid;place-items:center;background:linear-gradient(135deg,#eef1f3,#fafbfb);border-inline-start:4px solid var(--accent)}
 .site .br-home-about-visual .icon{width:120px;height:120px;color:#9ba6af;stroke-width:1}
 .site .br-partner-band{padding:54px 0}
