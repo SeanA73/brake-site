@@ -410,7 +410,7 @@ table.kv{min-width:0}
 .chip .icon{width:16px;height:16px}
 .pimg{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:var(--r-sm);background:#fff;display:block}
 .pimg.main,.ph.main{aspect-ratio:1/1}
-.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.hp{position:absolute;width:1px;height:1px;padding:0;margin:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .shield-ico{width:56px;height:56px;border-radius:14px;background:var(--accent-soft);color:var(--accent-dark);display:flex;align-items:center;justify-content:center}
 .shield-ico .icon{width:28px;height:28px}
 .code-input{font-size:20px;letter-spacing:.08em;text-transform:uppercase}

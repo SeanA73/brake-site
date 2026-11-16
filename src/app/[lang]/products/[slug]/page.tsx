@@ -1,4 +1,4 @@
-import Link from "next/link";
+﻿import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Icon } from "@/components/Icon";
 import { Arr, Badge, Photo, SampleNotice } from "@/components/ui";
@@ -24,7 +24,6 @@ export async function generateMetadata({ params }: Props) {
   return meta(lang, `/products/${p.slug}`, title, `${title}, ${t("axle." + p.position)}. ${t("fits")} ${vehicles(p).join(", ")}. ${t("line." + p.line)}.`,
     p.photos[0] ? { openGraph: { images: [p.photos[0]] } } : {});
 }
-
 export default async function ProductPage({ params }: Props) {
   const { lang, t } = await ctx(params);
   const CONFIG = await getConfig();
@@ -72,7 +71,7 @@ export default async function ProductPage({ params }: Props) {
             <p className="pn">{t("pd.partno")} <b>{p.part_number}</b> · {t("axle." + p.position)}</p>
             <ul className="checks">{[1, 2, 3, 4].map((i) => <li key={i}><span className="ck"><Icon name="check" /></span><span>{t(`feat.${p.category}.${i}`)}</span></li>)}</ul>
             <div className="acts">
-              <Link className="btn btn-red" href={`/${lang}/quote?part=${encodeURIComponent(p.slug)}`}>{t("pd.inquire")}</Link>
+              <Link className="btn btn-red" href={`/${lang}/contact?part=${encodeURIComponent(p.slug)}`}>{t("pd.inquire")}</Link>
               <Link className="btn btn-ghost" href={`/${lang}/where-to-buy`}><Icon name="pin" />{t("pd.where")}</Link>
             </div>
           </div>

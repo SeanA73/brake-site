@@ -24,7 +24,7 @@ export async function GET(_: Request, { params }: { params: Promise<{ kind: stri
     head = ["code", "part_number", "batch", "verify_count", "first_verified_at"];
     rows = await sql`select * from auth_codes order by created_at`;
   } else if (kind === "submissions") {
-    head = ["id", "created_at", "kind", "status", "name", "company", "email", "country", "phone", "business_type", "message", "lang"];
+    head = ["id", "created_at", "kind", "status", "name", "company", "email", "country", "phone", "business_type", "products_of_interest", "expected_volume", "message", "lang"];
     rows = (await sql`select * from submissions order by created_at desc`).map((r) => ({ ...r.data, ...r, created_at: new Date(r.created_at).toISOString() }));
   } else return new Response("Not found", { status: 404 });
   return new Response(toCSV(head, rows), { headers: { "Content-Type": "text/csv; charset=utf-8", "Content-Disposition": `attachment; filename="${kind}-${new Date().toISOString().slice(0, 10)}.csv"` } });

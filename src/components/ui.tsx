@@ -1,6 +1,5 @@
-import Link from "next/link";
+﻿import Link from "next/link";
 import { Icon } from "./Icon";
-import GlobeVideo from "./GlobeVideo";
 import { CONFIG } from "@/lib/config";
 import { pName, vehicles, extras, type Product, type Match, type News } from "@/lib/catalogue";
 import type { Lang, T } from "@/lib/i18n";
@@ -36,12 +35,10 @@ export function HeroDisc() {
     </svg>
   );
 }
-
-export function PageHead({ lang, t, title, sub, crumbs, children, video }: { lang: Lang; t: T; title: string; sub?: string; crumbs?: [string, string?][]; children?: React.ReactNode; video?: boolean }) {
+export function PageHead({ lang, t, title, sub, crumbs, children }: { lang: Lang; t: T; title: string; sub?: string; crumbs?: [string, string?][]; children?: React.ReactNode }) {
   const list = crumbs || [[title]];
   return (
-    <section className={"page-head" + (video ? " has-video" : "")}>
-      {video && <GlobeVideo pauseLabel={t("motion.pause")} playLabel={t("motion.play")} />}
+    <section className="page-head">
       <div className="wrap">
         <nav className="crumbs" aria-label="Breadcrumb">
           <ol>
@@ -66,7 +63,11 @@ export function Badge({ line, t }: { line: string; t: T }) {
 export function Photo({ p, lang, t, label, large }: { p: Product | Match; lang: Lang; t: T; label?: string; large?: boolean }) {
   const src = "photos" in p && p.photos?.[0];
   if (src) return <img className={"pimg" + (large ? " main" : "")} src={src} alt={pName(p, lang)} loading="lazy" />;
-  return <div className={"ph" + (large ? " main" : "")} role="img" aria-label={pName(p, lang)}>{label || t("ph.photo")}</div>;
+  const categoryImage = p.category === "discs" ? "/images/brake-disc-category.png" : "/images/brake-pads-category.png";
+  return <div className={"ph br-photo-fallback" + (large ? " main" : "")} role="img" aria-label={`${t("card.visual")}: ${pName(p, lang)}`}>
+    <img src={categoryImage} alt="" loading="lazy" />
+    <span>{label || t("card.visual")}</span>
+  </div>;
 }
 
 export function SampleNotice({ t }: { t: T }) {
@@ -119,7 +120,7 @@ export function ResultCard({ p, matches, lang, t }: { p: Product; matches: Match
       </div>
       <div className="acts">
         <Link className="btn btn-ghost btn-sm" href={href}>{t("btn.details")}</Link>
-        <Link className="btn btn-red btn-sm" href={`/${lang}/quote?part=${encodeURIComponent(p.slug)}`}>{t("btn.inquire")}</Link>
+        <Link className="btn btn-red btn-sm" href={`/${lang}/contact?part=${encodeURIComponent(p.slug)}`}>{t("btn.inquire")}</Link>
       </div>
       <OptionalPills p={p} matches={matches} lang={lang} t={t} />
     </article>

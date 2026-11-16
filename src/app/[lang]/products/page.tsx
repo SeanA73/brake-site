@@ -1,4 +1,4 @@
-import Link from "next/link";
+﻿import Link from "next/link";
 import { Icon } from "@/components/Icon";
 import { LinkPills, PageHead, ProductCard, SampleNotice } from "@/components/ui";
 import { LINES } from "@/lib/config";
@@ -11,7 +11,6 @@ export async function generateMetadata({ params }: Props) {
   const { lang, t } = await ctx(params);
   return meta(lang, "/products", t("products.title"), t("products.sub"));
 }
-
 export default async function Products({ params, searchParams }: Props) {
   const { lang, t } = await ctx(params);
   const q = await searchParams;
@@ -41,7 +40,7 @@ export default async function Products({ params, searchParams }: Props) {
         {list.length ? (
           <div className="grid g4">{list.map((p) => <ProductCard key={p.id} p={p} lang={lang} t={t} />)}</div>
         ) : (
-          <p className="empty">{t("res.none")} <Link href={`/${lang}/quote`}>{t("res.ask")}</Link>.</p>
+          <p className="empty">{t("res.none")} <Link href={`/${lang}/contact`}>{t("res.ask")}</Link>.</p>
         )}
       </div></section>
     </>

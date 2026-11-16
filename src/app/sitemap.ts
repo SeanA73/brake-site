@@ -7,7 +7,7 @@ export const dynamic = "force-dynamic";
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const [products, news] = await Promise.all([listProducts(), listNews()]);
-  const pages = ["", "/products", "/part-finder", "/technology", "/where-to-buy", "/distributors", "/authenticity", "/quote", "/about", "/news", "/privacy", "/terms"]
+  const pages = ["", "/products", "/part-finder", "/technology", "/where-to-buy", "/partner", "/authenticity", "/contact", "/about", "/news", "/privacy", "/terms"]
     .concat(products.map((p) => `/products/${p.slug}`), news.map((n) => `/news/${n.slug}`));
   return pages.flatMap((path) => LANGS.map((l) => ({
     url: `${CONFIG.siteUrl}/${l}${path}`,

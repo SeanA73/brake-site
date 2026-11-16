@@ -1,5 +1,9 @@
 node_modules
 .next
+.next-verify
+.next-*
+.chrome-*
+artifacts/
 .env
 uploads
 *.tsbuildinfo

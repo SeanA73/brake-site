@@ -3,7 +3,7 @@
 A multilingual (English / Arabic right-to-left / French) product catalogue and lead-generation site with an admin panel.
 No shop, cart or prices: visitors find the right part, then send an inquiry or contact a distributor.
 
-**Design:** Brake Solutions theme matching the Figma site (black + yellow `#FFC20E`, Montserrat / Cairo). All theme styles are in `src/app/theme.css`; change `--accent` there to recolour the site.
+**Design:** Bravero dark and light sections with yellow `#FEDC06` accents, Manrope headings and body text, and Noto Sans Arabic for Arabic. Theme styles are in `src/app/theme.css`.
 
 **Stack:** Next.js 16 (React 19, server-rendered pages) · PostgreSQL (Supabase or self-hosted) · Nodemailer (SMTP) · plain CSS.
 
@@ -12,7 +12,7 @@ No shop, cart or prices: visitors find the right part, then send an inquiry or c
 ## What's included
 
 **Public site** (`/en`, `/ar`, `/fr`)
-- Home, Products (filter by pads/discs, line, heavy-duty), Product detail (gallery, matching parts, specs, vehicles, cross-reference, PDFs), Part Finder (by vehicle or by our/OE/competitor number), Technology & quality, Where to Buy (Google Maps when a key is set), Become a distributor, Check authenticity, Get a quote, About, News, Privacy, Terms.
+- Home, Products (brake pads and discs), Product detail, Part Finder, Technology & Quality, Where to Buy, Become a Partner, Check authenticity, Contact Us, About Us, News, Privacy, and Terms & Conditions. The Contact form stores inquiries in PostgreSQL and sends email when SMTP is configured.
 - Every page has its own title, description, canonical link and hreflang alternates. `sitemap.xml` and `robots.txt` are generated from the database.
 - Cookie banner: Google Analytics only loads after the visitor accepts.
 
@@ -124,8 +124,8 @@ src/app/api/           inquiry + authenticity endpoints
 src/lib/catalogue.ts   catalogue queries, search, matching, CSV import
 src/lib/i18n.ts        all EN / FR / AR interface text
 src/app/globals.css    base layout styles
-src/app/theme.css      Brake Solutions look (colours, fonts, hero, globe video, cards)
-public/media/          globe network video (1600px + 960px for phones) and its poster frame
+src/app/theme.css      Bravero look (colours, fonts, hero, regional map, cards)
+public/media/          legacy globe video files (no longer used by the public pages)
 public/images/         hero caliper image and social-share image
 src/components/Logo.tsx  logo mark (SVG) — replace with the final artwork if needed
 db/schema.sql          database tables

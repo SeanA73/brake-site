@@ -4,6 +4,13 @@ import { sql } from "./db";
 
 const e = (k: string, d = "") => process.env[k] ?? d;
 
+export const COMPANY_CONTACT = {
+  name: "V-33 Group",
+  address: "Business Centre, Sharjah Publishing City Free Zone, Sharjah, United Arab Emirates",
+  phone: "+971 6 501 2064",
+  tel: "tel:+97165012064",
+} as const;
+
 export const CONFIG = {
   siteUrl: e("SITE_URL", "http://localhost:3000").replace(/\/$/, ""),
   brand: e("BRAND_NAME", "[BRAND]"),
@@ -25,7 +32,7 @@ export const CONFIG = {
 export const LINES = ["Standard", "Premium Ceramic", "Sport"] as const;
 export const COUNTRIES = ["Lebanon", "UAE", "Saudi Arabia", "Iraq", "Jordan", "Egypt"] as const;
 
-export const DEFAULT_ACCENT = "#FFC20E";
+export const DEFAULT_ACCENT = "#FEDC06";
 const HEX = /^#([0-9a-f]{3}|[0-9a-f]{6})$/i;
 
 /* Returns "#RRGGBB" (upper-case) or null when the text is not a valid hex colour. */

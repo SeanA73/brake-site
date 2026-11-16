@@ -7,7 +7,7 @@ const FIELDS: Record<string, { required: string[]; allowed: string[] }> = {
   quote: { required: ["name", "email"], allowed: ["name", "company", "email", "country", "message"] },
   distributor: { required: ["name", "company", "email", "country"], allowed: ["name", "company", "email", "phone", "country", "business_type", "message"] },
 };
-const LABEL: Record<string, string> = { name: "Name", company: "Company", email: "Email", phone: "Phone / WhatsApp", country: "Country", business_type: "Business type", message: "Message" };
+const LABEL: Record<string, string> = { name: "Full name", company: "Company", email: "Email", phone: "Phone", country: "Country", business_type: "Business type", message: "Products and volumes of interest" };
 
 export async function POST(req: Request) {
   const ip = ipOf(req);
@@ -26,7 +26,7 @@ export async function POST(req: Request) {
     values (${kind}, ${data.name}, ${data.email}, ${data.company || null}, ${data.country || null}, ${sql.json({ ...data, lang: body.lang || "en" })}, ${ip}) returning id`;
 
   const CONFIG = await getConfig();
-  const title = kind === "quote" ? "New quote request" : "New distributor application";
+  const title = kind === "quote" ? "New inquiry" : "New partner application";
   const text = `${title} (#${row.id}) from the ${CONFIG.brand} website\n\n` +
     spec.allowed.filter((k) => data[k]).map((k) => `${LABEL[k]}: ${data[k]}`).join("\n") +
     `\n\nLanguage: ${body.lang || "en"}\nView in admin: ${CONFIG.siteUrl}/admin/submissions/${row.id}\n`;

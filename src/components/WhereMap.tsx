@@ -87,7 +87,7 @@ export default function WhereMap({ list, countryLabel, mapsKey, labels }: { list
       <div>
         <div className="dcards">
           {list.map((d) => {
-            const wa = (d.whatsapp || "").replace(/\D/g, ""), ph = (d.phone || "").replace(/[^\d+]/g, "");
+            const ph = (d.phone || "").replace(/[^\d+]/g, "");
             return (
               <div key={d.id} id={`dc-${d.id}`} className={"card dcard" + (hl === d.id ? " hl" : "")} onMouseEnter={() => setHl(d.id)}>
                 <div className="row"><span className={"badge " + (d.type === "main" ? "type-main" : "type-retail")}>{labels["type." + d.type]}</span></div>
@@ -95,7 +95,6 @@ export default function WhereMap({ list, countryLabel, mapsKey, labels }: { list
                 <div className="row"><Icon name="pin" />{d.city} · {countryLabel}{d.phone && <> · <bdi dir="ltr">{d.phone}</bdi></>}</div>
                 <div className="acts">
                   {ph && <a className="btn btn-ghost btn-sm" href={`tel:${ph}`}><Icon name="phone" />{labels.call}</a>}
-                  {wa && <a className="btn btn-green btn-sm" href={`https://wa.me/${wa}`} target="_blank" rel="noopener"><Icon name="whatsapp" />{labels.wa}</a>}
                   {d.lat != null && <a className="btn btn-dark btn-sm" href={`https://www.google.com/maps/dir/?api=1&destination=${d.lat},${d.lng}`} target="_blank" rel="noopener"><Icon name="map" />{labels.dir}</a>}
                 </div>
               </div>

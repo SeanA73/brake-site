@@ -53,7 +53,7 @@ export default function InquiryForm({ kind, title, fields, submit, labels }: {
               ) : f.type === "textarea" ? (
                 <textarea {...common} defaultValue={f.value} autoFocus={!!f.value} />
               ) : (
-                <input {...common} type={f.type || "text"} autoComplete={f.ac} />
+                <input {...common} type={f.type || "text"} autoComplete={f.ac} defaultValue={f.value} />
               )}
               {errs[f.id] && <span className="err-msg" id={`${f.id}-err`}>{errs[f.id]}</span>}
             </div>

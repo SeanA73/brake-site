@@ -1,4 +1,4 @@
-import Link from "next/link";
+﻿import Link from "next/link";
 import { Icon } from "@/components/Icon";
 import { LinkPills, PageHead, ResultCard, SampleNotice } from "@/components/ui";
 import VehicleSearch from "@/components/VehicleSearch";
@@ -14,7 +14,6 @@ export async function generateMetadata({ params, searchParams }: Props) {
   const searched = sp(q.q) || sp(q.make);
   return meta(lang, "/part-finder", t("finder.title"), t("finder.sub"), searched ? { robots: { index: false, follow: true } } : {});
 }
-
 export default async function PartFinder({ params, searchParams }: Props) {
   const { lang, t } = await ctx(params);
   const s = await searchParams;
@@ -49,7 +48,7 @@ export default async function PartFinder({ params, searchParams }: Props) {
             {list.length ? (
               <div className="grid">{list.map((p) => <ResultCard key={p.id} p={p} matches={matches.get(p.id) || []} lang={lang} t={t} />)}</div>
             ) : (
-              <div className="card empty">{t("res.none")} <Link href={`/${lang}/quote`}>{t("res.ask")}</Link>.</div>
+              <div className="card empty">{t("res.none")} <Link href={`/${lang}/contact`}>{t("res.ask")}</Link>.</div>
             )}
           </>
         )}
