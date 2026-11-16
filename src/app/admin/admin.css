@@ -42,4 +42,4 @@
 @media (max-width:860px){.adm{grid-template-columns:1fr}.adm-side{position:static;height:auto;flex-direction:row;flex-wrap:wrap}.adm-side .sp{display:none}.adm-main{padding:20px 16px}}
 .adm-side .logo .logo-mark{height:36px;width:auto}
 .login-logo{display:flex;align-items:center;gap:12px;background:#0B0B0C;margin:-24px -24px 6px;padding:18px 24px;color:#fff;font-weight:700}
-.login-logo > span:last-child{margin-inline-start:auto;font-size:12px;letter-spacing:.15em;text-transform:uppercase;color:#FFC20E}
+.login-logo > span:last-child{margin-inline-start:auto;font-size:12px;letter-spacing:.15em;text-transform:uppercase;color:var(--accent)}
