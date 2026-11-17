@@ -2,6 +2,7 @@ import Link from "next/link";
 import { Icon } from "@/components/Icon";
 import VehicleSearch from "@/components/VehicleSearch";
 import RegionalMap from "@/components/RegionalMap";
+import HeroCarousel from "@/components/HeroCarousel";
 import { searchLabels } from "@/components/blocks";
 import { vehicleTree } from "@/lib/catalogue";
 import { ctx, meta, type LangParams } from "@/lib/page";
@@ -23,21 +24,21 @@ export default async function Home({ params }: LangParams) {
   ];
 
   return <>
-    <section className="bs-hero br-hero">
-      <div className="wrap"><div className="bs-hero-copy">
-        <p className="eyebrow-line">{t("hero.eyebrow")}</p>
-        <h1 className="display"><span>{heroA}</span>{heroB && <span className="y hero-accent">{heroB}</span>}</h1>
-        <p className="lead">{t("home.lead")}</p>
-        <div className="ctas">
-          <Link className="btn btn-red" href={L("/part-finder")}>{t("btn.find")}<Icon name="chevron" className="flip" /></Link>
-          <Link className="btn btn-outline" href={L("/products")}>{t("range.all")}<Icon name="chevron" className="flip" /></Link>
-        </div>
-      </div></div>
-      <picture className="br-hero-scene">
-        <source media="(max-width: 900px)" srcSet="/images/bravero-road-brake-mobile.webp" />
-        <img src={lang === "ar" ? "/images/bravero-road-brake-rtl.webp" : "/images/bravero-road-brake-desktop.webp"} alt={t("hero.image.alt")} width={2060} height={763} fetchPriority="high" />
-      </picture>
-    </section>
+    <HeroCarousel
+      lang={lang}
+      eyebrow={t("hero.eyebrow")}
+      titleA={heroA}
+      titleB={heroB}
+      lead={t("home.lead")}
+      findLabel={t("btn.find")}
+      productsLabel={t("range.all")}
+      findHref={L("/part-finder")}
+      productsHref={L("/products")}
+      slidesLabel={t("hero.slides")}
+      slideLabels={[t("hero.slide.brake"), t("hero.slide.road")]}
+      pauseLabel={t("motion.pause")}
+      playLabel={t("motion.play")}
+    />
     <section className="bs-finder"><div className="wrap">
       <VehicleSearch lang={lang} tree={tree} variant="quick" labels={{ ...searchLabels(t), title: t("qf.title"), hint: t("qf.hint") }} />
     </div></section>
