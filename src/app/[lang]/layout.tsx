@@ -31,9 +31,9 @@ export default async function LangLayout({ children, params }: { children: React
     </head>
     <body className="site" style={accentVars(config.accent) as React.CSSProperties}>
       <Header lang={lang} brand={config.brand} logo={config.logo} phone={COMPANY_CONTACT.phone}
-        labels={{ menu: t("nav.menu"), main: t("nav.main"), skip: t("nav.skip"), lang: t("nav.lang"), products: t("nav.products"), standards: t("topbar.standards"), fitment: t("topbar.fitment"), home: t("nav.home"), about: t("nav.about"), contact: t("nav.contact"), partner: t("nav.partner"), terms: t("ft.terms"), more: t("nav.more"), search: t("nav.search"), searchButton: t("nav.search.button") }}
+        labels={{ menu: t("nav.menu"), main: t("nav.main"), skip: t("nav.skip"), lang: t("nav.lang"), products: t("nav.products"), standards: t("topbar.standards"), fitment: t("topbar.fitment"), home: t("nav.home"), finder: t("nav.finder"), quality: t("nav.tech"), about: t("nav.about"), contact: t("nav.contact"), more: t("nav.more"), search: t("nav.search"), searchButton: t("nav.search.button") }}
         products={[[L("/products?cat=pads"), t("nav.pads")], [L("/products?cat=discs"), t("nav.discs")]]}
-        nav={[["part-finder", t("nav.finder")], ["technology", t("nav.tech")], ["where-to-buy", t("nav.where")], ["authenticity", t("nav.auth")]]} />
+        nav={[["where-to-buy", t("nav.where")], ["authenticity", t("nav.auth")], ["partner", t("nav.partner")], ["news", t("ft.news")]]} />
       <main id="main" tabIndex={-1}>{children}</main>
       <footer className="footer"><div className="wrap">
         <div className="fcols br-footer-cols">

@@ -426,46 +426,60 @@ body.site[dir=rtl],[dir=rtl] body.site{--font-head:"Cairo",system-ui,sans-serif;
 
 @media (prefers-reduced-motion:reduce){.spot-img img.floating{animation:none}}
 
-/* BrakePro-inspired catalogue refresh. Keep all yellow tied to the live Appearance accent. */
-.site .br-topbar{background:#17181a;color:#d5d6da}
-.site .br-topbar .wrap{max-width:none;padding-inline:clamp(20px,3vw,56px)}
-.site .br-topbar .tb-left a{display:inline-flex;align-items:center;gap:7px}
-.site .br-topbar .tb-left .icon{width:16px;height:16px;color:var(--accent)}
-.site .br-header{background:#191a1c}
-.site .br-header .wrap{max-width:none;padding-inline:clamp(20px,3vw,56px);display:grid;grid-template-columns:260px minmax(0,1fr) minmax(185px,250px) auto;gap:16px;min-height:76px;flex-wrap:nowrap}
-.site .br-header .logo-mark{height:51px}
-.site .br-header .nav{min-width:0;display:flex;flex-wrap:nowrap;align-items:stretch;justify-content:center;gap:0}
-.site .br-header .nav-link{min-height:76px;padding:10px clamp(9px,.85vw,16px);white-space:nowrap;font-size:12px;font-weight:750}
-.site .br-header .br-home-link{background:var(--accent);color:var(--on-accent)}
-.site .br-header .br-home-link:hover,.site .br-header .br-home-link.active{color:var(--on-accent)}
-.site .br-header .br-home-link.active::after{display:none}
-.site .br-header-search{display:flex;min-width:0;height:44px;align-self:center;background:#f7f7f8;border-radius:11px;overflow:hidden}
-.site .br-header-search input{min-width:0;width:100%;border:0;background:transparent;color:#171719;padding:0 14px;font:inherit;font-size:12px;outline:none}
+/* Reference-inspired public navigation. The admin Appearance accent remains the source of yellow. */
+.site .br-topbar{background:#151619;color:#d5d6da}
+.site .br-topbar .wrap{max-width:none;min-height:43px;padding-inline:clamp(18px,2.5vw,42px)}
+.site .br-topbar .tb-left a{display:inline-flex;align-items:center;gap:8px}
+.site .br-topbar .icon,.site .br-topbar .tb-left .icon{width:16px;height:16px;color:var(--accent)}
+.site .br-header{background:#151619}
+.site .br-header .wrap{max-width:none;min-height:108px;padding:16px clamp(18px,2.5vw,42px);display:flex;align-items:center;gap:clamp(18px,2.2vw,36px);flex-wrap:nowrap}
+.site .br-header.scrolled .wrap{min-height:90px}
+.site .br-header .logo{flex:none}
+.site .br-header .logo-mark{height:clamp(42px,3.4vw,54px);max-width:370px}
+.site .br-nav-shell{min-width:0;min-height:70px;flex:1;display:flex;align-items:center;gap:12px;padding:5px 15px 5px 6px;border:2px solid #f1f1f2;border-radius:999px}
+.site .br-header .nav{min-width:0;flex:1;display:flex;flex-wrap:nowrap;align-items:center;justify-content:flex-start;gap:1px}
+.site .br-header .nav-link{min-height:50px;padding:10px clamp(7px,.7vw,12px);white-space:nowrap;font-size:clamp(12px,.82vw,14px);font-weight:600;border:0;border-radius:999px;color:#f2f2f3}
+.site .br-header .nav-link:hover{color:var(--accent)}
+.site .br-header .nav-link.active{background:var(--accent);color:var(--on-accent);padding-inline:clamp(14px,1.5vw,26px)}
+.site .br-header .nav-link.active:hover{color:var(--on-accent)}
+.site .br-header .nav-link.active::after{display:none}
+.site .br-header .caret{width:14px;height:14px}
+.site .br-header .dd-menu{border:1px solid #4b4e54;border-radius:14px;overflow:hidden;top:calc(100% + 10px)}
+.site .br-header .dd-menu a{border-radius:8px}
+.site .br-header-search{display:flex;flex:0 1 230px;min-width:165px;height:48px;align-self:center;background:transparent;border:1.5px solid #f1f1f2;border-radius:999px;overflow:hidden}
+.site .br-header-search input{min-width:0;width:100%;border:0;background:transparent;color:#fff;padding:0 14px;font:inherit;font-size:12px;outline:none}
+.site .br-header-search input::placeholder{color:#f1f1f2;opacity:1}
 .site .br-header-search input:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
-.site .br-header-search button{flex:none;width:48px;border:0;background:var(--accent);color:var(--on-accent);cursor:pointer;display:grid;place-items:center}
-.site .br-header-search button:hover{background:var(--accent-hover)}
-.site .br-header .hdr-right{gap:0}
-.site .br-header .btn-quote{display:none}
+.site .br-header-search button{flex:none;width:42px;border:0;background:transparent;color:var(--accent);cursor:pointer;display:grid;place-items:center}
+.site .br-header-search button:hover{color:#fff}
+.site .br-header .hdr-right{flex:none;gap:0}
+.site .br-header .lang-btn{justify-content:center;min-width:50px}
 .site .br-header .menu-btn{display:none}
-@media (max-width:1390px){
-  .site .br-header .wrap{display:flex;flex-wrap:wrap;gap:10px;min-height:74px;padding-block:10px}
+@media (max-width:1300px){
+  .site .br-header .wrap{flex-wrap:wrap;gap:12px;min-height:76px;padding-block:12px}
+  .site .br-header.scrolled .wrap{min-height:76px}
   .site .br-header .logo{order:1;margin-inline-end:auto}
-  .site .br-header-search{order:2;flex:0 1 260px}
-  .site .br-header .hdr-right{order:3}
-  .site .br-header .menu-btn{display:inline-flex;order:4;margin-inline-start:0}
-  .site .br-header .nav{order:5;flex-basis:100%;display:none;flex-direction:column;align-items:stretch;padding:4px 0 10px}
+  .site .br-header .menu-btn{order:2;display:inline-flex;gap:8px;padding-inline:13px;border-radius:999px;border-color:#f1f1f2}
+  .site .br-nav-shell{order:3;flex:1 0 100%;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;min-height:0;padding:0;border:0;border-radius:0}
+  .site .br-header-search{grid-column:1;grid-row:1;min-width:0;width:100%;flex:auto}
+  .site .br-header .hdr-right{grid-column:2;grid-row:1}
+  .site .br-header .nav{grid-column:1/-1;grid-row:2;display:none;flex-direction:column;align-items:stretch;gap:4px;max-height:calc(100dvh - 190px);overflow-y:auto;padding:12px;border:1px solid #4b4e54;border-radius:18px}
   .site .br-header .nav.open{display:flex}
-  .site .br-header .nav-link{min-height:44px;width:100%;justify-content:space-between;font-size:14px;border-bottom:1px solid #303034}
-  .site .br-header .br-home-link{padding-inline:14px}
-  .site .br-header .dd-menu{position:static;box-shadow:none;margin:0 0 8px}
+  .site .br-header .nav-link{min-height:44px;width:100%;justify-content:space-between;padding:9px 14px;font-size:15px}
+  .site .br-header .nav-link.active{padding-inline:14px}
+  .site .br-header .dd-menu{position:static;box-shadow:none;margin:4px 0 8px;min-width:0;border-radius:10px}
 }
-@media (max-width:760px){
+@media (max-width:700px){
   .site .br-topbar .tb-left{display:none}
-  .site .br-header-search{order:5;flex:1 0 100%}
-  .site .br-header .nav{order:6}
+  .site .br-topbar .wrap{justify-content:center}
+  .site .br-topbar .tb-right a:last-child{display:inline-flex}
   .site .br-header .logo-mark{height:38px}
 }
-@media (max-width:480px){.site .br-header .logo-mark{height:32px}.site .br-header .logo{margin-inline-end:0}}
+@media (max-width:480px){
+  .site .br-header .logo-mark{height:32px}
+  .site .br-header .menu-btn{min-width:44px;padding-inline:9px}
+  .site .br-header .menu-btn span{font-size:12px}
+}
 
 .site .br-hero{position:relative;isolation:isolate;display:flex;align-items:center;min-height:490px;overflow:hidden;padding:0;background:#0b0c0e}
 .site .br-hero::before{content:"";position:absolute;inset:0;z-index:-2;background:url('/images/bravero-hero-v2.png') center center/cover no-repeat}
@@ -650,7 +664,6 @@ body.site{--font-head:"Manrope",system-ui,sans-serif;--font-body:"Manrope",syste
 .site :is(button,.btn,.nav-link,.br-category-name){font-weight:600}
 .site .footer .f-h{font-weight:600}
 .site .br-footer-cols{grid-template-columns:1.1fr .8fr 1.2fr;gap:clamp(28px,5vw,80px)}
-@media(min-width:1391px){.site .br-header .wrap{grid-template-columns:300px minmax(0,1fr) minmax(185px,250px) auto}}
 
 .site .br-hero{min-height:620px;background:#0b1119;color:#fff}
 .site .br-hero::before{display:none}
