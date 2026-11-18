@@ -5,7 +5,6 @@ import Link from "next/link";
 import { Icon } from "./Icon";
 
 type Props = {
-  lang: string;
   eyebrow: string;
   titleA: string;
   titleB: string;
@@ -15,13 +14,19 @@ type Props = {
   findHref: string;
   productsHref: string;
   slidesLabel: string;
-  slideLabels: [string, string];
+  slideLabels: [string, string, string];
   pauseLabel: string;
   playLabel: string;
 };
 
+const slides = [
+  { src: "/images/bravero-hero-mountain.webp", mobile: "/images/bravero-hero-mountain-mobile.webp", width: 1914, height: 822 },
+  { src: "/images/bravero-hero-rain.webp", mobile: "/images/bravero-hero-rain-mobile.webp", width: 1914, height: 822 },
+  { src: "/images/bravero-hero-desert.webp", mobile: "/images/bravero-hero-desert-mobile.webp", width: 1817, height: 866 },
+];
+
 export default function HeroCarousel({
-  lang, eyebrow, titleA, titleB, lead, findLabel, productsLabel,
+  eyebrow, titleA, titleB, lead, findLabel, productsLabel,
   findHref, productsHref, slidesLabel, slideLabels, pauseLabel, playLabel,
 }: Props) {
   const [current, setCurrent] = useState(0);
@@ -39,7 +44,7 @@ export default function HeroCarousel({
   useEffect(() => {
     if (paused || reduceMotion) return;
     const timer = window.setInterval(() => {
-      if (!document.hidden) setCurrent((index) => (index + 1) % 2);
+      if (!document.hidden) setCurrent((index) => (index + 1) % slides.length);
     }, 6500);
     return () => window.clearInterval(timer);
   }, [current, paused, reduceMotion]);
@@ -47,16 +52,12 @@ export default function HeroCarousel({
   return (
     <section className="bs-hero br-hero">
       <div className="br-hero-scene" aria-hidden="true">
-        <picture className={"br-hero-slide" + (current === 0 ? " is-active" : "")}>
-          <source media="(max-width: 900px)" srcSet="/images/bravero-road-brake-mobile.webp" />
-          <img
-            src={lang === "ar" ? "/images/bravero-road-brake-rtl.webp" : "/images/bravero-road-brake-desktop.webp"}
-            alt="" width={2060} height={763} fetchPriority="high"
-          />
-        </picture>
-        <picture className={"br-hero-slide br-hero-slide-road" + (current === 1 ? " is-active" : "")}>
-          <img src="/images/bravero-road-hero.png" alt="" width={2060} height={763} />
-        </picture>
+        {slides.map((slide, index) => (
+          <picture key={slide.src} className={"br-hero-slide" + (current === index ? " is-active" : "")}>
+            <source media="(max-width: 900px)" srcSet={slide.mobile} />
+            <img src={slide.src} alt="" width={slide.width} height={slide.height} fetchPriority={index === 0 ? "high" : undefined} />
+          </picture>
+        ))}
       </div>
       <div className="wrap">
         <div className="bs-hero-copy">
