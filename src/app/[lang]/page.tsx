@@ -25,6 +25,7 @@ export default async function Home({ params }: LangParams) {
 
   return <>
     <HeroCarousel
+      lang={lang}
       eyebrow={t("hero.eyebrow")}
       titleA={heroA}
       titleB={heroB}

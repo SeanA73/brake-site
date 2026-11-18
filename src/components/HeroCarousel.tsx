@@ -5,6 +5,7 @@ import Link from "next/link";
 import { Icon } from "./Icon";
 
 type Props = {
+  lang: string;
   eyebrow: string;
   titleA: string;
   titleB: string;
@@ -20,13 +21,13 @@ type Props = {
 };
 
 const slides = [
-  { src: "/images/bravero-hero-mountain.webp", mobile: "/images/bravero-hero-mountain-mobile.webp", width: 1914, height: 822 },
-  { src: "/images/bravero-hero-rain.webp", mobile: "/images/bravero-hero-rain-mobile.webp", width: 1914, height: 822 },
-  { src: "/images/bravero-hero-desert.webp", mobile: "/images/bravero-hero-desert-mobile.webp", width: 1817, height: 866 },
+  { src: "/images/bravero-hero-mountain-car.webp", mobile: "/images/bravero-hero-mountain-car-mobile.webp", rtl: "/images/bravero-hero-mountain-car-rtl.webp", mobileRtl: "/images/bravero-hero-mountain-car-mobile-rtl.webp", width: 1914, height: 822 },
+  { src: "/images/bravero-hero-rain-car.webp", mobile: "/images/bravero-hero-rain-car-mobile.webp", rtl: "/images/bravero-hero-rain-car-rtl.webp", mobileRtl: "/images/bravero-hero-rain-car-mobile-rtl.webp", width: 1914, height: 822 },
+  { src: "/images/bravero-hero-desert-car.webp", mobile: "/images/bravero-hero-desert-car-mobile.webp", rtl: "/images/bravero-hero-desert-car-rtl.webp", mobileRtl: "/images/bravero-hero-desert-car-mobile-rtl.webp", width: 1816, height: 866 },
 ];
 
 export default function HeroCarousel({
-  eyebrow, titleA, titleB, lead, findLabel, productsLabel,
+  lang, eyebrow, titleA, titleB, lead, findLabel, productsLabel,
   findHref, productsHref, slidesLabel, slideLabels, pauseLabel, playLabel,
 }: Props) {
   const [current, setCurrent] = useState(0);
@@ -54,8 +55,8 @@ export default function HeroCarousel({
       <div className="br-hero-scene" aria-hidden="true">
         {slides.map((slide, index) => (
           <picture key={slide.src} className={"br-hero-slide" + (current === index ? " is-active" : "")}>
-            <source media="(max-width: 900px)" srcSet={slide.mobile} />
-            <img src={slide.src} alt="" width={slide.width} height={slide.height} fetchPriority={index === 0 ? "high" : undefined} />
+            <source media="(max-width: 900px)" srcSet={lang === "ar" ? slide.mobileRtl : slide.mobile} />
+            <img src={lang === "ar" ? slide.rtl : slide.src} alt="" width={lang === "ar" ? 1914 : slide.width} height={lang === "ar" ? 822 : slide.height} fetchPriority={index === 0 ? "high" : undefined} />
           </picture>
         ))}
       </div>
