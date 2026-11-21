@@ -1,8 +1,8 @@
 /* ===== Brand tokens: change the accent here and it updates everywhere ===== */
 :root{
-  --accent:#FEDC06;
+  --accent:#F7C600;
   --accent-dark:#5E5100;
-  --accent-soft:rgba(254,220,6,.12);
+  --accent-soft:rgba(247,198,0,.12);
   --on-accent:#0B0B0C;
   --dark:#0F1113;
   --darkest:#0A0B0D;

@@ -14,10 +14,6 @@ type Props = {
   productsLabel: string;
   findHref: string;
   productsHref: string;
-  slidesLabel: string;
-  slideLabels: [string, string, string];
-  pauseLabel: string;
-  playLabel: string;
 };
 
 const slides = [
@@ -28,10 +24,9 @@ const slides = [
 
 export default function HeroCarousel({
   eyebrow, titleA, titleB, lead, tagline, findLabel, productsLabel,
-  findHref, productsHref, slidesLabel, slideLabels, pauseLabel, playLabel,
+  findHref, productsHref,
 }: Props) {
   const [current, setCurrent] = useState(0);
-  const [paused, setPaused] = useState(false);
   const [reduceMotion, setReduceMotion] = useState(false);
 
   useEffect(() => {
@@ -43,12 +38,12 @@ export default function HeroCarousel({
   }, []);
 
   useEffect(() => {
-    if (paused || reduceMotion) return;
+    if (reduceMotion) return;
     const timer = window.setInterval(() => {
       if (!document.hidden) setCurrent((index) => (index + 1) % slides.length);
     }, 6500);
     return () => window.clearInterval(timer);
-  }, [current, paused, reduceMotion]);
+  }, [reduceMotion]);
 
   return (
     <section className="bs-hero br-hero">
@@ -69,25 +64,6 @@ export default function HeroCarousel({
             <Link className="btn btn-red" href={findHref}>{findLabel}<Icon name="chevron" className="flip" /></Link>
             <Link className="btn btn-outline" href={productsHref}>{productsLabel}<Icon name="chevron" className="flip" /></Link>
           </div>
-        </div>
-        <div className="br-hero-controls" role="group" aria-label={slidesLabel}>
-          {slideLabels.map((label, index) => (
-            <button
-              key={label}
-              className={"br-hero-dot" + (current === index ? " is-active" : "")}
-              type="button"
-              onClick={() => setCurrent(index)}
-              aria-label={label}
-              aria-pressed={current === index}
-            ><span /></button>
-          ))}
-          <button
-            className="br-hero-pause"
-            type="button"
-            onClick={() => setPaused((value) => !value)}
-            aria-label={paused ? playLabel : pauseLabel}
-            aria-pressed={paused}
-          ><Icon name={paused ? "play" : "pause"} /></button>
         </div>
       </div>
     </section>

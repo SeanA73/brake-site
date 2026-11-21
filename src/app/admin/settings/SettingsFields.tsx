@@ -13,7 +13,7 @@ export function AccentField({ initial }: { initial: string }) {
         <input className="input" id="accent" name="accent" value={hex} onChange={(e) => setHex(e.target.value)} maxLength={7} spellCheck={false} aria-invalid={!valid} style={{ maxWidth: 140 }} />
         <span aria-hidden="true" style={{ display: "inline-flex", alignItems: "center", justifyContent: "center", minWidth: 110, height: 44, borderRadius: 8, background: valid ? full : "#eee", color: valid ? "#0B0B0C" : "#B00020", fontWeight: 700, fontSize: 13, border: "1px solid rgba(0,0,0,.15)" }}>{valid ? "Preview" : "Invalid"}</span>
       </div>
-      <span className="note">Buttons, highlights and links on the public site. Example: #FEDC06</span>
+      <span className="note">Buttons, highlights and links on the public site. Example: #F7C600</span>
     </div>
   );
 }

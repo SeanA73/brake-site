@@ -3,7 +3,7 @@
 A multilingual (English / Arabic right-to-left / French) product catalogue and lead-generation site with an admin panel.
 No shop, cart or prices: visitors find the right part, then send an inquiry or contact a distributor.
 
-**Design:** Bravero dark and light sections with yellow `#FEDC06` accents, Manrope headings and body text, and Noto Sans Arabic for Arabic. Theme styles are in `src/app/theme.css`.
+**Design:** Bravero dark and light sections with yellow `#F7C600` accents, Manrope headings and body text, and Noto Sans Arabic for Arabic. Theme styles are in `src/app/theme.css`.
 
 **Stack:** Next.js 16 (React 19, server-rendered pages) · PostgreSQL (Supabase or self-hosted) · Nodemailer (SMTP) · plain CSS.
 

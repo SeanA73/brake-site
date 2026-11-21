@@ -34,10 +34,6 @@ export default async function Home({ params }: LangParams) {
       productsLabel={t("range.all")}
       findHref={L("/part-finder")}
       productsHref={L("/products")}
-      slidesLabel={t("hero.slides")}
-      slideLabels={[t("hero.slide.one"), t("hero.slide.two"), t("hero.slide.three")]}
-      pauseLabel={t("motion.pause")}
-      playLabel={t("motion.play")}
     />
     <section className="bs-finder"><div className="wrap">
       <VehicleSearch lang={lang} tree={tree} variant="quick" labels={{ ...searchLabels(t), title: t("qf.title"), hint: t("qf.hint") }} />

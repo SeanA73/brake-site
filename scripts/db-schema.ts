@@ -12,7 +12,7 @@ import { sql } from "../src/lib/db";
     address: env("CONTACT_ADDRESS"), city: env("CONTACT_CITY"), whatsapp: env("CONTACT_WHATSAPP"),
     facebook: env("SOCIAL_FACEBOOK"), instagram: env("SOCIAL_INSTAGRAM"), linkedin: env("SOCIAL_LINKEDIN"),
     stat_parts: env("STAT_PARTS"), stat_models: env("STAT_MODELS"), stat_countries: env("STAT_COUNTRIES"), stat_years: env("STAT_YEARS"),
-    accent: "#FFC20E",
+    accent: "#F7C600",
   };
   await sql`insert into site_settings ${sql(seed)} on conflict (id) do nothing`;
   console.log("Schema ready.");

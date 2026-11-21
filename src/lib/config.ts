@@ -32,7 +32,7 @@ export const CONFIG = {
 export const LINES = ["Standard", "Premium Ceramic", "Sport"] as const;
 export const COUNTRIES = ["Lebanon", "UAE", "Saudi Arabia", "Iraq", "Jordan", "Egypt"] as const;
 
-export const DEFAULT_ACCENT = "#FEDC06";
+export const DEFAULT_ACCENT = "#F7C600";
 const HEX = /^#([0-9a-f]{3}|[0-9a-f]{6})$/i;
 
 /* Returns "#RRGGBB" (upper-case) or null when the text is not a valid hex colour. */

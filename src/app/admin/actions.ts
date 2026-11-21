@@ -212,7 +212,7 @@ export async function saveSettings(fd: FormData): Promise<{ error?: string } | v
   await requireAdmin();
   const errs: string[] = [];
   const accent = normalizeHex(str(fd, "accent"));
-  if (!accent) errs.push(`"${str(fd, "accent")}" is not a valid colour. Use a hex code like #FEDC06.`);
+  if (!accent) errs.push(`"${str(fd, "accent")}" is not a valid colour. Use a hex code like #F7C600.`);
   for (const k of ["email", "support_email"] as const) {
     const m = str(fd, k);
     if (m && !/^[^\s@]+@[^\s@]+$/.test(m)) errs.push(`"${m}" is not a valid email address.`);
