@@ -97,7 +97,7 @@ export default function Header({ lang, brand, logo, phone, labels, nav, products
             </div>
           </nav>
           <form className="br-header-search" action={`/${lang}/part-finder`} method="get" role="search">
-            <input type="search" name="q" placeholder={labels.search} aria-label={labels.search} required />
+            <input type="text" name="q" placeholder={labels.search} aria-label={labels.search} enterKeyHint="search" required />
             <button type="submit" aria-label={labels.searchButton}><Icon name="search" /></button>
           </form>
           <div className="hdr-right">

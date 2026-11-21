@@ -449,7 +449,7 @@ body.site[dir=rtl],[dir=rtl] body.site{--font-head:"Cairo",system-ui,sans-serif;
 .site .br-header-search{display:flex;flex:0 1 230px;min-width:165px;height:48px;align-self:center;background:transparent;border:1.5px solid #f1f1f2;border-radius:999px;overflow:hidden}
 .site .br-header-search input{min-width:0;width:100%;border:0;background:transparent;color:#fff;padding:0 14px;font:inherit;font-size:12px;outline:none}
 .site .br-header-search input::placeholder{color:#f1f1f2;opacity:1}
-.site .br-header-search input:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+.site .br-header-search input:focus-visible{outline:2px solid #b9c3cf;outline-offset:-2px}
 .site .br-header-search button{flex:none;width:42px;border:0;background:transparent;color:var(--accent);cursor:pointer;display:grid;place-items:center}
 .site .br-header-search button:hover{color:#fff}
 .site .br-header .hdr-right{flex:none;gap:0}
