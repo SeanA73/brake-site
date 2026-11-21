@@ -25,17 +25,17 @@ export default async function Home({ params }: LangParams) {
 
   return <>
     <HeroCarousel
-      lang={lang}
       eyebrow={t("hero.eyebrow")}
       titleA={heroA}
       titleB={heroB}
       lead={t("home.lead")}
+      tagline={t("hero.tag")}
       findLabel={t("btn.find")}
       productsLabel={t("range.all")}
       findHref={L("/part-finder")}
       productsHref={L("/products")}
       slidesLabel={t("hero.slides")}
-      slideLabels={[t("hero.slide.mountain"), t("hero.slide.rain"), t("hero.slide.desert")]}
+      slideLabels={[t("hero.slide.one"), t("hero.slide.two"), t("hero.slide.three")]}
       pauseLabel={t("motion.pause")}
       playLabel={t("motion.play")}
     />

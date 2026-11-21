@@ -5,11 +5,11 @@ import Link from "next/link";
 import { Icon } from "./Icon";
 
 type Props = {
-  lang: string;
   eyebrow: string;
   titleA: string;
   titleB: string;
   lead: string;
+  tagline: string;
   findLabel: string;
   productsLabel: string;
   findHref: string;
@@ -21,13 +21,13 @@ type Props = {
 };
 
 const slides = [
-  { src: "/images/bravero-hero-mountain-car.webp", mobile: "/images/bravero-hero-mountain-car-mobile.webp", rtl: "/images/bravero-hero-mountain-car-rtl.webp", mobileRtl: "/images/bravero-hero-mountain-car-mobile-rtl.webp", width: 1914, height: 822 },
-  { src: "/images/bravero-hero-rain-car.webp", mobile: "/images/bravero-hero-rain-car-mobile.webp", rtl: "/images/bravero-hero-rain-car-rtl.webp", mobileRtl: "/images/bravero-hero-rain-car-mobile-rtl.webp", width: 1914, height: 822 },
-  { src: "/images/bravero-hero-desert-car.webp", mobile: "/images/bravero-hero-desert-car-mobile.webp", rtl: "/images/bravero-hero-desert-car-rtl.webp", mobileRtl: "/images/bravero-hero-desert-car-mobile-rtl.webp", width: 1816, height: 866 },
+  { src: "/images/bravero-slide-1.jpeg", width: 1774, height: 887 },
+  { src: "/images/bravero-slide-2.jpeg", width: 2048, height: 1050 },
+  { src: "/images/bravero-slide-3.jpeg", width: 1672, height: 941 },
 ];
 
 export default function HeroCarousel({
-  lang, eyebrow, titleA, titleB, lead, findLabel, productsLabel,
+  eyebrow, titleA, titleB, lead, tagline, findLabel, productsLabel,
   findHref, productsHref, slidesLabel, slideLabels, pauseLabel, playLabel,
 }: Props) {
   const [current, setCurrent] = useState(0);
@@ -54,10 +54,9 @@ export default function HeroCarousel({
     <section className="bs-hero br-hero">
       <div className="br-hero-scene" aria-hidden="true">
         {slides.map((slide, index) => (
-          <picture key={slide.src} className={"br-hero-slide" + (current === index ? " is-active" : "")}>
-            <source media="(max-width: 900px)" srcSet={lang === "ar" ? slide.mobileRtl : slide.mobile} />
-            <img src={lang === "ar" ? slide.rtl : slide.src} alt="" width={lang === "ar" ? 1914 : slide.width} height={lang === "ar" ? 822 : slide.height} fetchPriority={index === 0 ? "high" : undefined} />
-          </picture>
+          <div key={slide.src} className={"br-hero-slide" + (current === index ? " is-active" : "")}>
+            <img src={slide.src} alt="" width={slide.width} height={slide.height} fetchPriority={index === 0 ? "high" : undefined} />
+          </div>
         ))}
       </div>
       <div className="wrap">
@@ -65,6 +64,7 @@ export default function HeroCarousel({
           <p className="eyebrow-line">{eyebrow}</p>
           <h1 className="display"><span>{titleA}</span>{titleB && <span className="y hero-accent">{titleB}</span>}</h1>
           <p className="lead">{lead}</p>
+          <p className="br-hero-tagline">{tagline}</p>
           <div className="ctas">
             <Link className="btn btn-red" href={findHref}>{findLabel}<Icon name="chevron" className="flip" /></Link>
             <Link className="btn btn-outline" href={productsHref}>{productsLabel}<Icon name="chevron" className="flip" /></Link>
