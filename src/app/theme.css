@@ -803,11 +803,11 @@ body.site{
 @media(max-width:520px){.site .br-hero .display{font-size:clamp(42px,10vw,52px)}.site .br-hero-tagline{gap:10px}.site .br-hero-tagline::before{width:30px}}
 
 /* Home: Italian braking technology, between the finder and product lines. */
-.site .br-home-tech{background:#eef0f3;color:#273446;padding:clamp(68px,7vw,112px) 0 76px}
+.site .br-home-tech{background:radial-gradient(ellipse 720px 360px at 81% 26%,rgba(55,90,127,.34),transparent 76%),radial-gradient(ellipse 500px 150px at 14% 0%,rgba(247,198,0,.045),transparent 80%),linear-gradient(180deg,#0b121c,#101b29 66%,#0b121b);color:#fff;padding:clamp(68px,7vw,112px) 0 76px;border-block:1px solid #2a3948}
 .site .br-home-tech-intro{max-width:990px}
-.site .br-home-tech-eyebrow{margin:0 0 22px;color:#273446;font-size:13px;font-weight:800;letter-spacing:.2em;text-transform:uppercase}
-.site .br-home-tech-heading{max-width:950px;margin:0;font-size:clamp(39px,5vw,72px);font-weight:800;font-style:italic;line-height:1.08;letter-spacing:-.045em;text-transform:uppercase;text-wrap:balance}
-.site .br-home-tech-lead{max-width:875px;margin:26px 0 0;color:#4d5865;font-size:clamp(17px,1.45vw,21px);line-height:1.7}
+.site .br-home-tech-eyebrow{margin:0 0 22px;color:var(--accent);font-size:13px;font-weight:800;letter-spacing:.2em;text-transform:uppercase}
+.site .br-home-tech-heading{max-width:950px;margin:0;color:#fff;font-size:clamp(39px,5vw,72px);font-weight:800;font-style:italic;line-height:1.08;letter-spacing:-.045em;text-transform:uppercase;text-wrap:balance}
+.site .br-home-tech-lead{max-width:875px;margin:26px 0 0;color:#c7d0dc;font-size:clamp(17px,1.45vw,21px);line-height:1.7}
 .site .br-home-tech-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 30px;list-style:none;margin:54px 0 0;padding:0}
 .site .br-home-tech-card{position:relative;isolation:isolate;min-height:258px}
 .site .br-home-tech-frame{position:absolute;inset:0;z-index:-1;width:100%;height:100%;overflow:visible}
@@ -818,10 +818,10 @@ body.site{
 .site .br-home-tech-icon .icon{width:28px;height:28px;stroke-width:1.7}
 .site .br-home-tech-card h3{margin:0 0 10px;color:#273446;font-size:clamp(18px,1.6vw,22px);font-weight:800;font-style:italic;line-height:1.2;text-transform:uppercase}
 .site .br-home-tech-card p{margin:0;color:#4d5865;font-size:15px;line-height:1.58}
-.site .br-home-tech-facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;list-style:none;margin:64px 0 0;padding:36px 0 0;border-top:1px solid #cbd0d8;text-align:center}
+.site .br-home-tech-facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;list-style:none;margin:64px 0 0;padding:36px 0 0;border-top:1px solid #3a4a5d;text-align:center}
 .site .br-home-tech-facts strong,.site .br-home-tech-facts span{display:block}
-.site .br-home-tech-facts strong{color:#273446;font-size:clamp(26px,3.5vw,50px);font-weight:800;font-style:italic;line-height:1.12;text-transform:uppercase}
-.site .br-home-tech-facts span{margin-top:7px;color:#4d5865;font-size:11px;font-weight:700;letter-spacing:.22em;text-transform:uppercase}
+.site .br-home-tech-facts strong{color:#fff;font-size:clamp(26px,3.5vw,50px);font-weight:800;font-style:italic;line-height:1.12;text-transform:uppercase}
+.site .br-home-tech-facts span{margin-top:7px;color:#b8c5d4;font-size:11px;font-weight:700;letter-spacing:.22em;text-transform:uppercase}
 [dir=rtl] .site .br-home-tech-frame{transform:scaleX(-1)}
 [dir=rtl] .site .br-home-tech-card-content{padding-inline:96px 50px}
 @media(max-width:1000px){
@@ -837,7 +837,7 @@ body.site{
   .site .br-home-tech-card-content,[dir=rtl] .site .br-home-tech-card-content{padding:26px}
   .site .br-home-tech-card h3{font-size:19px}
   .site .br-home-tech-facts{grid-template-columns:1fr;gap:22px;margin-top:48px;padding-top:28px}
-  .site .br-home-tech-facts li+li{border-top:1px solid #d4d9df;padding-top:22px}
+  .site .br-home-tech-facts li+li{border-top:1px solid #3a4a5d;padding-top:22px}
   .site .br-home-tech-facts strong{font-size:36px}
   [dir=rtl] .site .br-home-tech-card{box-shadow:5px 6px 0 var(--accent)}
 }
