@@ -32,6 +32,7 @@ const P: Record<string, string> = {
   award: '<circle cx="12" cy="9" r="6"/><path d="M8.5 13.5L7 21l5-3 5 3-1.5-7.5"/>',
   map: '<path d="M9 4L3 6v14l6-2 6 2 6-2V4l-6 2-6-2z"/><path d="M9 4v14M15 6v14"/>',
   megaphone: '<path d="M3 10v4h3l7 4V6L6 10H3z"/><path d="M17 9a4 4 0 010 6"/>',
+  quiet: '<path d="M3 10v4h3l5 4V6l-5 4H3z"/><path d="M16 9l5 6M21 9l-5 6"/>',
   book: '<path d="M4 5a2 2 0 012-2h13v16H6a2 2 0 00-2 2V5z"/><path d="M4 19a2 2 0 012-2h13"/>',
   layers: '<path d="M12 3l9 5-9 5-9-5 9-5z"/><path d="M3 13l9 5 9-5"/>',
   alert: '<circle cx="12" cy="12" r="9"/><path d="M12 7.5v5.5M12 16.5v.01"/>',

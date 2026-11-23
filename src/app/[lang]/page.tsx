@@ -3,6 +3,7 @@ import { Icon } from "@/components/Icon";
 import VehicleSearch from "@/components/VehicleSearch";
 import RegionalMap from "@/components/RegionalMap";
 import HeroCarousel from "@/components/HeroCarousel";
+import HomeTechnology from "@/components/HomeTechnology";
 import { searchLabels } from "@/components/blocks";
 import { vehicleTree } from "@/lib/catalogue";
 import { ctx, meta, type LangParams } from "@/lib/page";
@@ -38,6 +39,7 @@ export default async function Home({ params }: LangParams) {
     <section className="bs-finder"><div className="wrap">
       <VehicleSearch lang={lang} tree={tree} variant="quick" labels={{ ...searchLabels(t), title: t("qf.title"), hint: t("qf.hint") }} />
     </div></section>
+    <HomeTechnology t={t} />
     <section className="section br-home-range" aria-labelledby="product-lines-heading"><div className="wrap">
       <div className="sec-head"><h2 className="h2" id="product-lines-heading">{t("range.title")}</h2></div>
       <div className="br-category-grid">{categories.map((category) => <Link className="br-category-card" key={category.href} href={category.href}>
