@@ -4,6 +4,7 @@ import VehicleSearch from "@/components/VehicleSearch";
 import RegionalMap from "@/components/RegionalMap";
 import HeroCarousel from "@/components/HeroCarousel";
 import HomeTechnology from "@/components/HomeTechnology";
+import HomeQualityVideo from "@/components/HomeQualityVideo";
 import { searchLabels } from "@/components/blocks";
 import { vehicleTree } from "@/lib/catalogue";
 import { ctx, meta, type LangParams } from "@/lib/page";
@@ -47,6 +48,7 @@ export default async function Home({ params }: LangParams) {
         <span className="br-category-name">{category.name}<Icon name="arrow" className="flip" /></span>
       </Link>)}</div>
     </div></section>
+    <HomeQualityVideo t={t} />
     <section className="bs-mena br-region" aria-label={t("region.map")}><div className="wrap">
       <RegionalMap alt={t("region.map")} pauseLabel={t("motion.pause")} playLabel={t("motion.play")} />
     </div></section>
