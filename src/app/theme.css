@@ -950,7 +950,7 @@ body.site{
 .site .br-partner-panel{display:grid;grid-template-columns:1fr 1fr;min-height:430px;overflow:hidden;border:1px solid #2b3644;border-radius:28px;background:#15191f;box-shadow:0 20px 46px rgba(0,0,0,.22)}
 .site .br-partner-band .wrap>.br-partner-panel:last-child{display:grid;grid-template-columns:1fr 1fr;justify-items:stretch;align-content:stretch;gap:0}
 .site .br-partner-image{position:relative;justify-self:stretch;width:100%;aspect-ratio:auto;min-height:430px;overflow:hidden;border:0;background:#111}
-.site .br-partner-image img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:left center}
+.site .br-partner-image img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:left center;transform:scale(1.18);transform-origin:left center}
 .site .br-partner-copy{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;padding:clamp(30px,4vw,62px)}
 .site .br-partner-copy .br-section-eyebrow{color:#f7c600}
 .site .br-partner-copy .br-section-eyebrow::before{content:"";display:inline-block;width:42px;height:2px;margin-inline-end:14px;vertical-align:middle;background:var(--accent)}
