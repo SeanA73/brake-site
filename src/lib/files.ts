@@ -9,6 +9,8 @@ export const UPLOAD_ROOT = resolve(CONFIG.uploadDir);
 /* Fixed documents the admin can upload; the site links to them when present. */
 export const DOCS = [
   { key: "catalogue", label: "Full catalogue" },
+  { key: "catalogue-passenger", label: "Passenger cars & light commercial catalogue" },
+  { key: "catalogue-commercial", label: "Commercial vehicles catalogue" },
   { key: "cert-ece-r90", label: "ECE R90 certificate" },
   { key: "cert-iso-9001", label: "ISO 9001 certificate" },
   { key: "cert-iatf-16949", label: "IATF 16949 certificate" },

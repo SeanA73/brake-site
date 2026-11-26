@@ -48,9 +48,9 @@ export default function QualityBackgroundVideo({ pauseLabel, playLabel }: { paus
   };
 
   return <>
-    <video ref={videoRef} className="br-quality-video-media" src="/media/bravero-quality.mp4" muted loop playsInline preload="metadata" aria-hidden="true" tabIndex={-1} />
+    <video ref={videoRef} className="br-quality-video-media" src="/media/bravero-quality-branded.mp4" poster="/media/bravero-quality-poster.jpg" muted loop playsInline preload="metadata" aria-hidden="true" tabIndex={-1} />
     <button className="br-quality-video-toggle" type="button" onClick={toggle} aria-label={playing ? pauseLabel : playLabel}>
-      <Icon name={playing ? "pause" : "play"} /><span>{playing ? pauseLabel : playLabel}</span>
+      <Icon name={playing ? "pause" : "play"} />
     </button>
   </>;
 }

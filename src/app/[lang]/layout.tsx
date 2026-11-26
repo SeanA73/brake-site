@@ -9,6 +9,7 @@ import { Logo } from "@/components/Logo";
 import { CONFIG as ENV, COMPANY_CONTACT, accentVars, getConfig } from "@/lib/config";
 import { LANGS } from "@/lib/i18n";
 import { ctx } from "@/lib/page";
+import { homeCopy } from "@/lib/homeCopy";
 
 export const dynamic = "force-dynamic";
 export function generateStaticParams() { return LANGS.map((lang) => ({ lang })); }
@@ -19,6 +20,7 @@ export async function generateMetadata(): Promise<Metadata> {
 
 export default async function LangLayout({ children, params }: { children: React.ReactNode; params: Promise<{ lang: string }> }) {
   const { lang, t } = await ctx(params);
+  const home = homeCopy(lang);
   const config = await getConfig();
   const L = (p: string) => `/${lang}${p}`;
   const org = { "@context": "https://schema.org", "@type": "Organization", name: COMPANY_CONTACT.name, url: config.siteUrl, telephone: COMPANY_CONTACT.phone, address: COMPANY_CONTACT.address };
@@ -30,10 +32,10 @@ export default async function LangLayout({ children, params }: { children: React
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(org) }} />
     </head>
     <body className="site" style={accentVars(config.accent) as React.CSSProperties}>
-      <Header lang={lang} brand={config.brand} logo={config.logo} phone={COMPANY_CONTACT.phone}
-        labels={{ menu: t("nav.menu"), main: t("nav.main"), skip: t("nav.skip"), lang: t("nav.lang"), products: t("nav.products"), standards: t("topbar.standards"), fitment: t("topbar.fitment"), home: t("nav.home"), finder: t("nav.finder"), quality: t("nav.tech"), about: t("nav.about"), contact: t("nav.contact"), more: t("nav.more"), search: t("nav.search"), searchButton: t("nav.search.button") }}
+      <Header lang={lang} brand={config.brand} logo={config.logo}
+        labels={{ menu: t("nav.menu"), main: t("nav.main"), skip: t("nav.skip"), lang: t("nav.lang"), products: t("nav.products"), madeInItaly: home.made, finder: t("nav.finder"), about: t("nav.about"), contact: t("nav.contact"), more: t("nav.more"), search: t("nav.search"), searchButton: t("nav.search.button") }}
         products={[[L("/products?cat=pads"), t("nav.pads")], [L("/products?cat=discs"), t("nav.discs")]]}
-        nav={[["where-to-buy", t("nav.where")], ["authenticity", t("nav.auth")], ["partner", t("nav.partner")], ["news", t("ft.news")]]} />
+        nav={[[L("/technology"), t("nav.tech")], [`/${lang}#catalogues`, home.catalogueNav]]} />
       <main id="main" tabIndex={-1}>{children}</main>
       <footer className="footer"><div className="wrap">
         <div className="fcols br-footer-cols">

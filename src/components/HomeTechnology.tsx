@@ -17,10 +17,6 @@ export default function HomeTechnology({ t }: { t: T }) {
     </div>
     <ul className="br-home-tech-grid">
       {cards.map((card) => <li className="br-home-tech-card" key={card.icon}>
-        <svg className="br-home-tech-frame" viewBox="0 0 600 250" preserveAspectRatio="none" aria-hidden="true">
-          <path className="br-home-tech-accent" d="M14 172 Q7 209 43 209 H127 Q154 209 170 226 L182 239 Q191 247 211 247" />
-          <path className="br-home-tech-outline" d="M103 8 H563 Q593 8 586 43 L544 205 Q535 241 496 241 H207 Q190 241 178 227 L165 212 Q152 198 128 198 H44 Q10 198 17 165 L56 49 Q67 8 103 8 Z" />
-        </svg>
         <div className="br-home-tech-card-content">
           <span className="br-home-tech-icon"><Icon name={card.icon} /></span>
           <h3>{card.title}</h3>
