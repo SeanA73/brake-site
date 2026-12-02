@@ -66,6 +66,14 @@ button,input,select,textarea{font:inherit;color:inherit}
 .topbar .icon{width:15px;height:15px}
 .topbar .cert{color:#fff;font-weight:600}
 .topbar .cert .icon{color:var(--accent)}
+.topbar .wrap{justify-content:center}
+.italy-flag{display:inline-flex;align-items:stretch;width:24px;height:16px;overflow:hidden;border-radius:2px;box-shadow:0 1px 3px rgba(0,0,0,.35);transform-origin:left center;animation:italy-flag-wave 2.4s ease-in-out infinite;perspective:36px}
+.italy-flag span{flex:1}
+.italy-flag span:nth-child(1){background:#009246}
+.italy-flag span:nth-child(2){background:#fff}
+.italy-flag span:nth-child(3){background:#ce2b37}
+@keyframes italy-flag-wave{0%,100%{transform:perspective(36px) rotateY(-8deg) skewY(0)}50%{transform:perspective(36px) rotateY(8deg) skewY(-2deg)}}
+@media(prefers-reduced-motion:reduce){.italy-flag{animation:none}}
 .lang{display:flex;gap:2px}
 .lang button{background:none;border:0;color:var(--muted-dark);font-weight:600;font-size:13px;min-width:44px;min-height:36px;cursor:pointer;border-radius:6px}
 .lang button[aria-pressed=true]{color:#fff;background:var(--dark-card)}

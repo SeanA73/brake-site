@@ -59,7 +59,7 @@ export default function Header({ lang, brand, logo, labels, nav, products }: Pro
     <>
       <a className="skip" href="#main">{labels.skip}</a>
       <div className="topbar br-topbar">
-        <div className="wrap"><span>{labels.madeInItaly}</span></div>
+        <div className="wrap"><span className="italy-flag" role="img" aria-label={labels.madeInItaly} title={labels.madeInItaly}><span /><span /><span /></span></div>
       </div>
       <header className={"header br-header" + (scrolled ? " scrolled" : "")}>
         <div className="wrap">
@@ -67,6 +67,7 @@ export default function Header({ lang, brand, logo, labels, nav, products }: Pro
           <button className="menu-btn" type="button" aria-expanded={menu} aria-controls="nav" aria-label={labels.menu} onClick={() => setMenu(!menu)}><Icon name={menu ? "x" : "menu"} /><span>{labels.menu}</span></button>
           <div className="br-nav-shell">
           <nav className={"nav" + (menu ? " open" : "")} id="nav" aria-label={labels.main}>
+            <Link href={`/${lang}`} className={"nav-link" + (path === `/${lang}` || path === `/${lang}/` ? " active" : "")} aria-current={path === `/${lang}` || path === `/${lang}/` ? "page" : undefined}>{labels.home}</Link>
             <div className="dd" ref={prodRef} onKeyDown={(event) => dropdownKeys(event, () => setProd(false))}>
               <button type="button" className={"nav-link" + (isOn("products") ? " active" : "")} aria-expanded={prod} aria-controls="dd-products" onClick={() => setProd(!prod)}>
                 {labels.products}<Icon name="down" className="caret" />

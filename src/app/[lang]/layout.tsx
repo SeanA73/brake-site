@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import Link from "next/link";
 import "../globals.css";
 import "../theme.css";
+import "../performance.css";
 import Header from "@/components/Header";
 import CookieConsent, { CookieSettingsButton } from "@/components/CookieConsent";
 import { Icon } from "@/components/Icon";
@@ -33,7 +34,7 @@ export default async function LangLayout({ children, params }: { children: React
     </head>
     <body className="site" style={accentVars(config.accent) as React.CSSProperties}>
       <Header lang={lang} brand={config.brand} logo={config.logo}
-        labels={{ menu: t("nav.menu"), main: t("nav.main"), skip: t("nav.skip"), lang: t("nav.lang"), products: t("nav.products"), madeInItaly: home.made, finder: t("nav.finder"), about: t("nav.about"), contact: t("nav.contact"), more: t("nav.more"), search: t("nav.search"), searchButton: t("nav.search.button") }}
+        labels={{ home: t("nav.home"), menu: t("nav.menu"), main: t("nav.main"), skip: t("nav.skip"), lang: t("nav.lang"), products: t("nav.products"), madeInItaly: home.made, finder: t("nav.finder"), about: t("nav.about"), contact: t("nav.contact"), more: t("nav.more"), search: t("nav.search"), searchButton: t("nav.search.button") }}
         products={[[L("/products?cat=pads"), t("nav.pads")], [L("/products?cat=discs"), t("nav.discs")]]}
         nav={[[L("/technology"), t("nav.tech")], [`/${lang}#catalogues`, home.catalogueNav]]} />
       <main id="main" tabIndex={-1}>{children}</main>

@@ -4,6 +4,7 @@ import VehicleSearch from "@/components/VehicleSearch";
 import HeroCarousel from "@/components/HeroCarousel";
 import HomeTechnology from "@/components/HomeTechnology";
 import HomeQualityVideo from "@/components/HomeQualityVideo";
+import HoverShape from "@/components/HoverShape";
 import { searchLabels } from "@/components/blocks";
 import { vehicleTree } from "@/lib/catalogue";
 import { ctx, meta, type LangParams } from "@/lib/page";
@@ -47,10 +48,7 @@ export default async function Home({ params }: LangParams) {
     <HomeTechnology t={t} />
     <section className="section br-home-range" aria-labelledby="product-lines-heading"><div className="wrap br-home-range-layout">
       <div className="br-home-range-intro"><h2 className="h2" id="product-lines-heading">{t("range.title")}</h2><span aria-hidden="true" /></div>
-      <div className="br-category-grid">{categories.map((category) => <Link className="br-category-card" key={category.href} href={category.href}>
-        <img className="br-category-media" src={category.image} alt="" loading="lazy" />
-        <span className="br-category-copy"><strong>{category.name}</strong><span>{category.description}</span><Icon name="arrow" className="flip" /></span>
-      </Link>)}</div>
+      <HoverShape categories={categories} />
     </div></section>
     <HomeQualityVideo t={t} />
     <section className="br-catalogues" id="catalogues" aria-labelledby="catalogues-heading"><div className="wrap br-catalogues-layout">

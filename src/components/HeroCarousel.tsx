@@ -15,9 +15,9 @@ type Props = {
 };
 
 const slides = [
+  { src: "/images/bravero-slide-3.jpeg", width: 1672, height: 941 },
   { src: "/images/bravero-transition.png", width: 1774, height: 887 },
   { src: "/images/bravero-slide-2.jpeg", width: 2048, height: 1050 },
-  { src: "/images/bravero-slide-3.jpeg", width: 1672, height: 941 },
 ];
 
 export default function HeroCarousel({

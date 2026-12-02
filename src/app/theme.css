@@ -786,8 +786,8 @@ body.site{
 @media(max-width:900px){.site .br-hero-scene::after{background:linear-gradient(to bottom,transparent 78%,rgba(9,16,25,.24) 89%,var(--section-bg) 100%)}}
 
 /* The supplied carousel photographs share one readable text treatment. */
-.site .br-hero::after{background:linear-gradient(90deg,rgba(5,10,18,.96) 0%,rgba(5,10,18,.82) 31%,rgba(5,10,18,.24) 64%,rgba(5,10,18,.04) 100%)}
-[dir=rtl] .site .br-hero::after{background:linear-gradient(270deg,rgba(5,10,18,.96) 0%,rgba(5,10,18,.82) 31%,rgba(5,10,18,.24) 64%,rgba(5,10,18,.04) 100%)}
+.site .br-hero::after{background:linear-gradient(90deg,rgba(20,27,37,.82) 0%,rgba(20,27,37,.66) 31%,rgba(20,27,37,.18) 64%,rgba(20,27,37,.02) 100%)}
+[dir=rtl] .site .br-hero::after{background:linear-gradient(270deg,rgba(20,27,37,.82) 0%,rgba(20,27,37,.66) 31%,rgba(20,27,37,.18) 64%,rgba(20,27,37,.02) 100%)}
 .site .br-hero-scene img{object-position:center 54%}
 .site .br-hero .eyebrow-line{gap:12px;letter-spacing:.2em}
 .site .br-hero .eyebrow-line::before{display:block;width:32px;height:6px;flex:none;background:linear-gradient(90deg,#009246 0 33.333%,#fff 33.333% 66.666%,#ce2b37 66.666%)}
@@ -797,7 +797,7 @@ body.site{
 .site .br-hero-tagline{display:flex;align-items:center;gap:15px;margin:0 0 26px;color:var(--accent);font-size:clamp(16px,1.5vw,21px);font-weight:600;line-height:1.4;text-shadow:0 2px 9px rgba(0,0,0,.5)}
 .site .br-hero-tagline::before{content:"";width:44px;height:3px;flex:none;background:var(--accent);box-shadow:0 0 13px color-mix(in srgb,var(--accent) 42%,transparent)}
 @media(max-width:900px){
-  .site .br-hero::after,[dir=rtl] .site .br-hero::after{background:linear-gradient(180deg,rgba(5,10,18,.95) 0%,rgba(5,10,18,.72) 39%,rgba(5,10,18,.15) 76%,transparent 100%)}
+  .site .br-hero::after,[dir=rtl] .site .br-hero::after{background:linear-gradient(180deg,rgba(20,27,37,.78) 0%,rgba(20,27,37,.56) 39%,rgba(20,27,37,.12) 76%,transparent 100%)}
   .site .br-hero-scene img,[dir=rtl] .site .br-hero-scene img{object-position:66% center}
 }
 @media(max-width:520px){.site .br-hero .display{font-size:clamp(42px,10vw,52px)}.site .br-hero-tagline{gap:10px}.site .br-hero-tagline::before{width:30px}}
