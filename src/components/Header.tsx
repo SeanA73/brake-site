@@ -59,7 +59,7 @@ export default function Header({ lang, brand, logo, labels, nav, products }: Pro
     <>
       <a className="skip" href="#main">{labels.skip}</a>
       <div className="topbar br-topbar">
-        <div className="wrap"><img className="italy-flag" src="/images/italian-flag.jpeg" alt={labels.madeInItaly} title={labels.madeInItaly} /></div>
+        <div className="wrap"><img className="italy-flag" src="/images/italian-flag.svg" alt={labels.madeInItaly} title={labels.madeInItaly} /></div>
       </div>
       <header className={"header br-header" + (scrolled ? " scrolled" : "")}>
         <div className="wrap">
