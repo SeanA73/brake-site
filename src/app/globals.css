@@ -67,7 +67,7 @@ button,input,select,textarea{font:inherit;color:inherit}
 .topbar .cert{color:#fff;font-weight:600}
 .topbar .cert .icon{color:var(--accent)}
 .topbar .wrap{justify-content:center}
-.italy-flag{display:block;width:24px;height:16px;object-fit:cover;border-radius:2px;box-shadow:0 1px 3px rgba(0,0,0,.35)}
+.italy-flag{display:block;width:28px;height:16px;object-fit:contain;border-radius:2px;box-shadow:0 1px 3px rgba(0,0,0,.35)}
 .lang{display:flex;gap:2px}
 .lang button{background:none;border:0;color:var(--muted-dark);font-weight:600;font-size:13px;min-width:44px;min-height:36px;cursor:pointer;border-radius:6px}
 .lang button[aria-pressed=true]{color:#fff;background:var(--dark-card)}
