@@ -11,6 +11,7 @@ const P: Record<string, string> = {
   shield: '<path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6l8-3z"/><path d="M8.5 12l2.5 2.5 4.5-5"/>',
   arrow: '<path d="M5 12h14M13 6l6 6-6 6"/>',
   search: '<circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/>',
+  car: '<path d="M5 11l1.5-4.5A2 2 0 018.4 5h7.2a2 2 0 011.9 1.5L19 11"/><path d="M3.5 11.5h17v6h-17z"/><path d="M5.5 17.5v2M18.5 17.5v2M6 14.5h.01M18 14.5h.01M5 11l-2 1.5v2h2M19 11l2 1.5v2h-2"/>',
   disc: '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3"/><circle cx="12" cy="6.3" r=".9"/><circle cx="17.7" cy="12" r=".9"/><circle cx="12" cy="17.7" r=".9"/><circle cx="6.3" cy="12" r=".9"/>',
   pad: '<path d="M3.5 16c0-5.5 3.8-10 8.5-10s8.5 4.5 8.5 10"/><path d="M3.5 16H8c0-2.5 1.8-4.5 4-4.5s4 2 4 4.5h4.5"/>',
   heavy: '<path d="M3 16V8h11v8M14 11h4l3 3v2h-7"/><circle cx="7" cy="17" r="2"/><circle cx="17" cy="17" r="2"/>',

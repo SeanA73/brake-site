@@ -339,6 +339,8 @@ export function getT(lang: Lang, base: Record<string, string>): T {
 /* ===== Brake Solutions theme copy (from the Figma site). These override the earlier keys of the same name. ===== */
 const THEME: Record<string, Record<string, string>> = {
   en: {
+    "qf.subtitle": "Search by vehicle details or part number to get exactly what you need.",
+    "qf.vehicleNote": "Get the right parts for your vehicle", "qf.vehicleMode": "Search by vehicle", "qf.numberMode": "Search by number",
     "topbar.standards": "Standards & documentation", "topbar.support": "Technical support", "nav.main": "Main navigation", "nav.skip": "Skip to content",
     "nav.tech": "Quality", "nav.quote": "Get a Quote", "nav.lang": "Language",
     "nav.pads": "Brake Pads", "nav.discs": "Brake Discs", "nav.heavy": "Heavy Duty SUV & 4x4", "nav.sport": "Sport",
@@ -379,6 +381,8 @@ const THEME: Record<string, Record<string, string>> = {
     "net.title": "One regional network", "net.text": "Authorised distributors and retailers across the Middle East, supplied and supported from the region.",
   },
   fr: {
+    "qf.subtitle": "Recherchez par véhicule ou référence pour trouver exactement la pièce qu’il vous faut.",
+    "qf.vehicleNote": "Trouvez les bonnes pièces pour votre véhicule", "qf.vehicleMode": "Par véhicule", "qf.numberMode": "Par référence",
     "topbar.standards": "Normes et documentation", "topbar.support": "Assistance technique", "nav.main": "Navigation principale", "nav.skip": "Aller au contenu",
     "nav.tech": "Qualité", "nav.quote": "Demander un devis", "nav.lang": "Langue",
     "nav.pads": "Plaquettes de frein", "nav.discs": "Disques de frein", "nav.heavy": "Renforcé SUV & 4x4", "nav.sport": "Sport",
@@ -419,6 +423,8 @@ const THEME: Record<string, Record<string, string>> = {
     "net.title": "Un seul réseau régional", "net.text": "Des distributeurs et revendeurs agréés dans tout le Moyen-Orient, approvisionnés et accompagnés depuis la région.",
   },
   ar: {
+    "qf.subtitle": "ابحث حسب تفاصيل السيارة أو رقم القطعة للعثور على ما تحتاجه.",
+    "qf.vehicleNote": "اعثر على القطع المناسبة لسيارتك", "qf.vehicleMode": "البحث حسب السيارة", "qf.numberMode": "البحث حسب الرقم",
     "topbar.standards": "المعايير والوثائق", "topbar.support": "الدعم الفني", "nav.main": "التنقل الرئيسي", "nav.skip": "الانتقال إلى المحتوى",
     "nav.tech": "الجودة", "nav.quote": "اطلب عرضاً", "nav.lang": "اللغة",
     "nav.pads": "فحمات الفرامل", "nav.discs": "أقراص الفرامل", "nav.heavy": "معززة للدفع الرباعي و4x4", "nav.sport": "سبورت",

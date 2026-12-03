@@ -43,7 +43,7 @@ export default async function Home({ params }: LangParams) {
       findHref={L("/part-finder")}
     />
     <section className="bs-finder"><div className="wrap">
-      <VehicleSearch lang={lang} tree={tree} variant="quick" labels={{ ...searchLabels(t), title: t("qf.title"), hint: t("qf.hint") }} />
+      <VehicleSearch lang={lang} tree={tree} variant="quick" labels={{ ...searchLabels(t), title: t("qf.title"), hint: t("qf.hint"), subtitle: t("qf.subtitle"), vehicleNote: t("qf.vehicleNote"), vehicleMode: t("qf.vehicleMode"), numberMode: t("qf.numberMode") }} />
     </div></section>
     <HomeTechnology t={t} />
     <section className="section br-home-range" aria-labelledby="product-lines-heading"><div className="wrap br-home-range-layout">

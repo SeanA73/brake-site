@@ -24,9 +24,10 @@ export default function VehicleSearch({ lang, tree, variant, init = {}, labels }
 
   function submit(e: React.FormEvent) {
     e.preventDefault();
-    if (!make && !q.trim()) { setErr(labels.prompt); return; }
+    const numberMode = Boolean(q.trim());
+    if (numberMode ? !q.trim() : !make) { setErr(labels.prompt); return; }
     const p = new URLSearchParams();
-    if (q.trim()) p.set("q", q.trim());
+    if (numberMode) p.set("q", q.trim());
     else { p.set("make", make); if (model) p.set("model", model); if (year) p.set("year", year); }
     router.push(`/${lang}/part-finder?${p}#results`);
   }
@@ -54,8 +55,11 @@ export default function VehicleSearch({ lang, tree, variant, init = {}, labels }
     </>
   );
   return (
-    <form onSubmit={submit} noValidate className={variant === "quick" ? "card" : "finder-form"} role="search">
-      {variant === "quick" ? (<><div className="qf-head"><h2>{labels.title}</h2>{labels.hint && <span>{labels.hint}</span>}</div><div className="qf-row">{fields}</div></>) : fields}
+    <form onSubmit={submit} noValidate className={variant === "quick" ? "card qf-card qf-mode-vehicle" : "finder-form"} role="search">
+      {variant === "quick" ? <>
+        <div className="qf-head"><h2>{labels.title}</h2>{labels.hint && <span>{labels.hint}</span>}</div>
+        <div className="qf-row">{fields}</div>
+      </> : fields}
       {err && <p className="err-msg" role="alert" style={{ marginTop: 10 }}>{err}</p>}
     </form>
   );
