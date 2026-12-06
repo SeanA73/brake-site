@@ -657,7 +657,7 @@ body.site{--bg:#151719;--card:#fff;--line:#dfe3e7;--text:#20252a;--muted:#5b6570
 @media(max-width:760px){.site .br-partner-page{grid-template-columns:1fr}}
 
 /* Approved Bravero visual system */
-body.site{--font-head:"Manrope",system-ui,sans-serif;--font-body:"Manrope",system-ui,sans-serif;font-family:var(--font-body);font-weight:400}
+body.site{--font-head:"Saira",system-ui,sans-serif;--font-body:"Saira",system-ui,sans-serif;font-family:var(--font-body);font-weight:400}
 [dir=rtl] body.site{--font-head:"Noto Sans Arabic",system-ui,sans-serif;--font-body:"Noto Sans Arabic",system-ui,sans-serif}
 .site :is(h1,h2,h3,h4,h5,h6),.site .display,.site .h2{font-family:var(--font-head);font-weight:600;font-style:normal}
 .site :is(p,li,input,select,textarea){font-weight:400}
@@ -928,7 +928,7 @@ body.site{
 
 .site .br-catalogues{padding:clamp(64px,6vw,92px) 0;background:radial-gradient(circle at 98% 0%,rgba(247,198,0,.18),transparent 38%),#f0f1ef;color:#101722}
 .site .br-catalogues-layout{display:grid;grid-template-columns:minmax(210px,.62fr) minmax(0,2fr);gap:clamp(28px,3vw,50px);align-items:center}
-.site .br-section-eyebrow{margin:0 0 18px;color:#a47d00;font-size:12px;font-weight:800;letter-spacing:.18em;text-transform:uppercase}
+.site .br-section-eyebrow{margin:0 0 18px;color:var(--accent);font-size:12px;font-weight:800;letter-spacing:.18em;text-transform:uppercase}
 .site .br-catalogues-intro h2{max-width:13ch;margin:0 0 18px;font-size:clamp(34px,3.2vw,50px);line-height:1.09;letter-spacing:-.04em}
 .site .br-catalogues-intro>p:last-child{max-width:31ch;margin:0;color:#4b5663;font-size:16px;line-height:1.65}
 .site .br-catalogues-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}

@@ -1,5 +1,6 @@
 ﻿import Link from "next/link";
 import { Icon } from "@/components/Icon";
+import BraveroRange from "@/components/BraveroRange";
 import { LinkPills, PageHead, ProductCard, SampleNotice } from "@/components/ui";
 import { LINES } from "@/lib/config";
 import { listProducts } from "@/lib/catalogue";
@@ -26,6 +27,7 @@ export default async function Products({ params, searchParams }: Props) {
   };
   return (
     <>
+      <BraveroRange lang={lang} />
       <PageHead lang={lang} t={t} title={t("products.title")} sub={t("products.sub")} />
       <section className="section light"><div className="wrap">
         <SampleNotice t={t} />

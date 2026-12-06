@@ -4,6 +4,7 @@ import InquiryForm from "@/components/InquiryForm";
 import { formLabels, countryOptions } from "@/components/blocks";
 import { COMPANY_CONTACT } from "@/lib/config";
 import { getProduct, pName } from "@/lib/catalogue";
+import { rangeProduct } from "@/lib/range";
 import { ctx, meta, sp, type SP } from "@/lib/page";
 
 type Props = { params: Promise<{ lang: string }>; searchParams: SP };
@@ -16,7 +17,8 @@ export default async function Contact({ params, searchParams }: Props) {
   const { lang, t } = await ctx(params);
   const query = await searchParams;
   const product = sp(query.part) ? await getProduct({ slug: sp(query.part) }) : null;
-  const prefill = product ? `${product.part_number} — ${pName(product, lang)}` : "";
+  const range = rangeProduct(sp(query.range));
+  const prefill = product ? `${product.part_number} — ${pName(product, lang)}` : range ? `${range.line1} ${range.line2}` : "";
   return <>
     <PageHead lang={lang} t={t} title={t("contact.title")} sub={t("contact.sub")} />
     <section className="section light br-contact-section"><div className="wrap br-contact-grid">

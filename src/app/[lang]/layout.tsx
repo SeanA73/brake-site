@@ -3,6 +3,8 @@ import Link from "next/link";
 import "../globals.css";
 import "../theme.css";
 import "../performance.css";
+import "../bravero-range.css";
+import "../quality-video.css";
 import Header from "@/components/Header";
 import CookieConsent, { CookieSettingsButton } from "@/components/CookieConsent";
 import { Icon } from "@/components/Icon";
@@ -29,7 +31,7 @@ export default async function LangLayout({ children, params }: { children: React
     <head>
       <link rel="preconnect" href="https://fonts.googleapis.com" />
       <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="" />
-      <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600&family=Noto+Sans+Arabic:wght@400;600&display=swap" />
+      <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Saira:wght@400;500;600;700;800;900&family=Noto+Sans+Arabic:wght@400;500;600;700;800&display=swap" />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(org) }} />
     </head>
     <body className="site" style={accentVars(config.accent) as React.CSSProperties}>

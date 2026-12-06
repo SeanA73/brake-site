@@ -2,9 +2,9 @@ import Link from "next/link";
 import { Icon } from "@/components/Icon";
 import VehicleSearch from "@/components/VehicleSearch";
 import HeroCarousel from "@/components/HeroCarousel";
-import HomeTechnology from "@/components/HomeTechnology";
+import WhyBravero from "@/components/WhyBravero";
+import BraveroRange from "@/components/BraveroRange";
 import HomeQualityVideo from "@/components/HomeQualityVideo";
-import HoverShape from "@/components/HoverShape";
 import { searchLabels } from "@/components/blocks";
 import { vehicleTree } from "@/lib/catalogue";
 import { ctx, meta, type LangParams } from "@/lib/page";
@@ -23,10 +23,6 @@ export default async function Home({ params }: LangParams) {
   const heroA = t("home.h1a");
   const heroB = t("home.h1b");
   const L = (p: string) => `/${lang}${p}`;
-  const categories = [
-    { name: t("nav.pads"), description: home.padsDescription, image: "/images/bravero-pads-line.png", href: L("/products?cat=pads") },
-    { name: t("nav.discs"), description: home.discsDescription, image: "/images/bravero-discs-line.png", href: L("/products?cat=discs") },
-  ];
   const catalogues = [
     { range: home.passengerRange, title: home.passengerTitle, pdf: docUrl("catalogue-passenger") ?? docUrl("catalogue"), kind: "passenger" },
     { range: home.commercialRange, title: home.commercialTitle, pdf: docUrl("catalogue-commercial"), kind: "commercial" },
@@ -45,11 +41,8 @@ export default async function Home({ params }: LangParams) {
     <section className="bs-finder"><div className="wrap">
       <VehicleSearch lang={lang} tree={tree} variant="quick" labels={{ ...searchLabels(t), title: t("qf.title"), hint: t("qf.hint"), subtitle: t("qf.subtitle"), vehicleNote: t("qf.vehicleNote"), vehicleMode: t("qf.vehicleMode"), numberMode: t("qf.numberMode") }} />
     </div></section>
-    <HomeTechnology t={t} />
-    <section className="section br-home-range" aria-labelledby="product-lines-heading"><div className="wrap br-home-range-layout">
-      <div className="br-home-range-intro"><h2 className="h2" id="product-lines-heading">{t("range.title")}</h2><span aria-hidden="true" /></div>
-      <HoverShape categories={categories} />
-    </div></section>
+    <WhyBravero lang={lang} />
+    <BraveroRange lang={lang} />
     <HomeQualityVideo t={t} />
     <section className="br-catalogues" id="catalogues" aria-labelledby="catalogues-heading"><div className="wrap br-catalogues-layout">
       <div className="br-catalogues-intro"><p className="br-section-eyebrow">{home.catalogueEyebrow}</p><h2 id="catalogues-heading">{home.catalogueTitle}</h2><p>{home.catalogueLead}</p></div>
