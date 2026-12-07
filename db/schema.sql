@@ -11,6 +11,7 @@ create table if not exists products (
   name_en       text not null,
   name_fr       text,
   name_ar       text,
+  name_it       text,
   oe_numbers    text[] not null default '{}',
   wva           text,
   cross_refs    jsonb not null default '[]',   -- [{"brand":"Competitor A","num":"A-1001"}]
@@ -116,11 +117,17 @@ create table if not exists site_settings (
   hero_title_en  text,
   hero_title_fr  text,
   hero_title_ar  text,
+  hero_title_it  text,
   hero_sub_en    text,
   hero_sub_fr    text,
   hero_sub_ar    text,
+  hero_sub_it    text,
   updated_at     timestamptz not null default now()
 );
+
+alter table products add column if not exists name_it text;
+alter table site_settings add column if not exists hero_title_it text;
+alter table site_settings add column if not exists hero_sub_it text;
 
 create table if not exists sessions (
   token_hash  text primary key,

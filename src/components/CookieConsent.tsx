@@ -23,7 +23,7 @@ export default function CookieConsent({ gaId, labels, privacyHref }: { gaId: str
         </>
       )}
       {state === null && (
-        <div className="cookie" role="dialog" aria-label="Cookie consent">
+        <div className="cookie" role="dialog" aria-label={labels.consent}>
           <p>{labels.text} <a href={privacyHref}>{labels.privacy}</a></p>
           <div className="acts">
             <button className="btn btn-red btn-sm" type="button" onClick={() => choose("yes")}>{labels.accept}</button>

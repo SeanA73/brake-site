@@ -71,7 +71,7 @@ export async function saveProduct(fd: FormData): Promise<{ error?: string } | vo
   const self = `/admin/products/${id || "new"}`;
   const v = {
     part_number: str(fd, "part_number"), category: str(fd, "category"), line: str(fd, "line"), segment: str(fd, "segment") || "car",
-    position: str(fd, "position"), name_en: str(fd, "name_en"), name_fr: str(fd, "name_fr") || null, name_ar: str(fd, "name_ar") || null,
+    position: str(fd, "position"), name_en: str(fd, "name_en"), name_fr: str(fd, "name_fr") || null, name_ar: str(fd, "name_ar") || null, name_it: str(fd, "name_it") || null,
     wva: str(fd, "wva") || null, wear_sensor: str(fd, "wear_sensor") || null, fitting_kit: str(fd, "fitting_kit") || null,
     sort: Number(str(fd, "sort")) || 0, active: fd.get("active") === "on",
   };
@@ -174,8 +174,8 @@ export async function deleteDistributor(fd: FormData) {
 export async function saveNews(fd: FormData): Promise<{ error?: string } | void> {
   await requireAdmin();
   const id = Number(str(fd, "id")) || 0, self = `/admin/news/${id || "new"}`;
-  const title = { en: str(fd, "title_en"), fr: str(fd, "title_fr"), ar: str(fd, "title_ar") };
-  const body = { en: str(fd, "body_en"), fr: str(fd, "body_fr"), ar: str(fd, "body_ar") };
+  const title = { en: str(fd, "title_en"), fr: str(fd, "title_fr"), ar: str(fd, "title_ar"), it: str(fd, "title_it") };
+  const body = { en: str(fd, "body_en"), fr: str(fd, "body_fr"), ar: str(fd, "body_ar"), it: str(fd, "body_it") };
   if (!title.en || !body.en) return { error: "English title and text are required." };
   let image = fd.get("remove_image") === "on" ? null : str(fd, "cur_image") || null;
   const f = files(fd, "image")[0];
@@ -205,7 +205,7 @@ function looksLikeImage(b: Uint8Array) {
 const LOGO_TYPES =[".png", ".jpg", ".jpeg", ".webp", ".avif", ".gif"];
 const TEXT_SETTINGS = [
   "brand", "phone", "email", "support_email", "address", "city", "whatsapp", "facebook", "instagram", "linkedin",
-  "stat_parts", "stat_models", "stat_countries", "stat_years", "hero_title_en", "hero_title_fr", "hero_title_ar", "hero_sub_en", "hero_sub_fr", "hero_sub_ar",
+  "stat_parts", "stat_models", "stat_countries", "stat_years", "hero_title_en", "hero_title_fr", "hero_title_ar", "hero_title_it", "hero_sub_en", "hero_sub_fr", "hero_sub_ar", "hero_sub_it",
 ] as const;
 
 export async function saveSettings(fd: FormData): Promise<{ error?: string } | void> {

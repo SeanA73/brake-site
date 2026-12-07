@@ -10,7 +10,7 @@ export default async function News({ searchParams }: { searchParams: AdminSP }) 
         <thead><tr><th>Date</th><th>Title</th><th>Tag</th><th>Languages</th><th>Status</th></tr></thead>
         <tbody>{list.map((n) => (
           <tr key={n.id}><td>{n.published_at}</td><td><Link href={`/admin/news/${n.id}`}>{n.title.en}</Link></td><td>{n.tag}</td>
-            <td>{["en", "fr", "ar"].filter((l) => n.title[l]).join(", ").toUpperCase()}</td><td>{n.published ? <span className="pill-s">Published</span> : <span className="pill-s off">Draft</span>}</td></tr>
+            <td>{["en", "fr", "ar", "it"].filter((l) => n.title[l]).join(", ").toUpperCase()}</td><td>{n.published ? <span className="pill-s">Published</span> : <span className="pill-s off">Draft</span>}</td></tr>
         ))}</tbody>
       </table></div>
     </Shell>

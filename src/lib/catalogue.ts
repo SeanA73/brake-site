@@ -7,19 +7,32 @@ export type Fitment = { make: string; model: string; year_from: number; year_to:
 export type XRef = { brand: string; num: string };
 export type Product = {
   id: number; slug: string; part_number: string; category: "pads" | "discs"; line: string; segment: string;
-  position: "Front" | "Rear"; name_en: string; name_fr: string | null; name_ar: string | null;
+  position: "Front" | "Rear"; name_en: string; name_fr: string | null; name_ar: string | null; name_it: string | null;
   oe_numbers: string[]; wva: string | null; cross_refs: XRef[]; specs: Record<string, string>; photos: string[];
   datasheet_pdf: string | null; fitting_pdf: string | null; cert_pdf: string | null;
   wear_sensor: string | null; fitting_kit: string | null; active: boolean; sort: number;
   fits: Fitment[];
 };
-export type Match = { src: number; id: number; slug: string; part_number: string; category: string; position: string; name_en: string; name_fr: string | null; name_ar: string | null; wear_sensor: string | null; fitting_kit: string | null; photos: string[] };
+export type Match = { src: number; id: number; slug: string; part_number: string; category: string; position: string; name_en: string; name_fr: string | null; name_ar: string | null; name_it: string | null; wear_sensor: string | null; fitting_kit: string | null; photos: string[] };
 
 export const PAD_SPECS = ["width_mm", "height_mm", "thickness_mm", "wear_indicator", "friction_material", "approval"];
 export const DISC_SPECS = ["diameter_mm", "disc_thickness_mm", "min_thickness_mm", "disc_type", "disc_height_mm", "centre_hole_mm", "bolt_holes", "approval"];
 export const SPEC_KEYS = Array.from(new Set([...PAD_SPECS, ...DISC_SPECS]));
 
-export function pName(p: { name_en: string; name_fr?: string | null; name_ar?: string | null }, lang: Lang) {
+export function pName(p: { name_en: string; name_fr?: string | null; name_ar?: string | null; name_it?: string | null; category?: string }, lang: Lang) {
+  if (lang === "it") {
+    if (p.name_it?.trim()) return p.name_it.trim();
+    const name = p.name_en.toLowerCase();
+    if (name.includes("ceramic") && name.includes("pad")) return "Kit pastiglie freno ceramiche";
+    if (name.includes("heavy duty") && name.includes("pad")) return "Kit pastiglie freno per impieghi gravosi";
+    if (name.includes("sport") && name.includes("pad")) return "Kit pastiglie freno Sport";
+    if (name.includes("pad")) return "Kit pastiglie freno";
+    if (name.includes("drilled") && name.includes("slotted")) return "Disco freno forato e scanalato";
+    if (name.includes("slotted")) return "Disco freno scanalato";
+    if (name.includes("vented") || name.includes("ventilated")) return "Disco freno ventilato";
+    if (name.includes("solid")) return "Disco freno pieno";
+    return p.category === "pads" ? "Kit pastiglie freno" : "Disco freno";
+  }
   return (lang === "fr" ? p.name_fr : lang === "ar" ? p.name_ar : null) || p.name_en;
 }
 export function vehicles(p: Product) {
@@ -61,7 +74,7 @@ export async function matchesFor(ids: number[]): Promise<Map<number, Match[]>> {
   const map = new Map<number, Match[]>();
   if (!ids.length) return map;
   const rows = (await sql`
-    select distinct src.id as src, p.id, p.slug, p.part_number, p.category, p.position, p.name_en, p.name_fr, p.name_ar, p.wear_sensor, p.fitting_kit, p.photos
+    select distinct src.id as src, p.id, p.slug, p.part_number, p.category, p.position, p.name_en, p.name_fr, p.name_ar, p.name_it, p.wear_sensor, p.fitting_kit, p.photos
     from products src
     join fitments g on g.product_id = src.id
     join fitments f on f.make = g.make and f.model = g.model and f.year_from <= g.year_to and g.year_from <= f.year_to
@@ -96,7 +109,7 @@ export async function searchParts(o: { make?: string; model?: string; year?: num
   const like = "%" + q + "%";
   const byNumber = sql`(
       ${NORM("p.part_number")} like ${like} or ${NORM("p.name_en")} like ${like}
-      or ${NORM("coalesce(p.name_fr,'')")} like ${like} or ${NORM("coalesce(p.name_ar,'')")} like ${like}
+      or ${NORM("coalesce(p.name_fr,'')")} like ${like} or ${NORM("coalesce(p.name_ar,'')")} like ${like} or ${NORM("coalesce(p.name_it,'')")} like ${like}
       or ${NORM("coalesce(p.wva,'')")} like ${like}
       or exists (select 1 from unnest(p.oe_numbers) o where regexp_replace(lower(o), '[\\s\\-\\._/]', '', 'g') like ${like})
       or exists (select 1 from jsonb_array_elements(p.cross_refs) c where regexp_replace(lower(c->>'num'), '[\\s\\-\\._/]', '', 'g') like ${like}))`;
@@ -160,17 +173,17 @@ export async function importProducts(rows: Record<string, string>[], mode: "upse
       const xref = split(r.cross_refs).map((s) => { const k = s.indexOf(":"); return k > 0 ? { brand: s.slice(0, k).trim(), num: s.slice(k + 1).trim() } : { brand: "", num: s }; });
       const v = {
         slug: slugify(r.part_number), part_number: r.part_number, category: r.category, line: r.line, segment: r.segment || "car",
-        position: r.position, name_en: r.name_en || r.name, name_fr: r.name_fr || null, name_ar: r.name_ar || null,
+        position: r.position, name_en: r.name_en || r.name, name_fr: r.name_fr || null, name_ar: r.name_ar || null, name_it: r.name_it || null,
         oe_numbers: split(r.oe_numbers), wva: r.wva || null, cross_refs: xref, specs, photos: split(r.photos),
         datasheet_pdf: r.datasheet_pdf || null, fitting_pdf: r.fitting_pdf || null, cert_pdf: r.cert_pdf || null,
         wear_sensor: r.wear_sensor || null, fitting_kit: r.fitting_kit || null, sort: Number(r.sort) || i,
       };
       const res = await tx`
-        insert into products (slug, part_number, category, line, segment, position, name_en, name_fr, name_ar, oe_numbers, wva, cross_refs, specs, photos, datasheet_pdf, fitting_pdf, cert_pdf, wear_sensor, fitting_kit, sort, active)
-        values (${v.slug}, ${v.part_number}, ${v.category}, ${v.line}, ${v.segment}, ${v.position}, ${v.name_en}, ${v.name_fr}, ${v.name_ar}, ${v.oe_numbers}, ${v.wva},
+        insert into products (slug, part_number, category, line, segment, position, name_en, name_fr, name_ar, name_it, oe_numbers, wva, cross_refs, specs, photos, datasheet_pdf, fitting_pdf, cert_pdf, wear_sensor, fitting_kit, sort, active)
+        values (${v.slug}, ${v.part_number}, ${v.category}, ${v.line}, ${v.segment}, ${v.position}, ${v.name_en}, ${v.name_fr}, ${v.name_ar}, ${v.name_it}, ${v.oe_numbers}, ${v.wva},
           ${tx.json(v.cross_refs)}, ${tx.json(v.specs)}, ${v.photos}, ${v.datasheet_pdf}, ${v.fitting_pdf}, ${v.cert_pdf}, ${v.wear_sensor}, ${v.fitting_kit}, ${v.sort}, true)
         on conflict (part_number) do update set slug = excluded.slug, category = excluded.category, line = excluded.line, segment = excluded.segment,
-          position = excluded.position, name_en = excluded.name_en, name_fr = excluded.name_fr, name_ar = excluded.name_ar, oe_numbers = excluded.oe_numbers,
+          position = excluded.position, name_en = excluded.name_en, name_fr = excluded.name_fr, name_ar = excluded.name_ar, name_it = coalesce(excluded.name_it, products.name_it), oe_numbers = excluded.oe_numbers,
           wva = excluded.wva, cross_refs = excluded.cross_refs, specs = excluded.specs,
           photos = case when cardinality(excluded.photos) > 0 then excluded.photos else products.photos end,
           datasheet_pdf = coalesce(excluded.datasheet_pdf, products.datasheet_pdf), fitting_pdf = coalesce(excluded.fitting_pdf, products.fitting_pdf),
@@ -237,4 +250,16 @@ export async function importCodes(rows: Record<string, string>[]): Promise<Impor
     }
   });
   return { ok: true, inserted, updated: 0, errors: valid.length < rows.length ? [`${rows.length - valid.length} empty rows skipped`] : [] };
+}
+
+const ITALIAN_SPEC_VALUES: Record<string, string> = {
+  "Acoustic": "Acustico", "Electronic sensor": "Sensore elettronico", "Without": "Assente",
+  "Ceramic": "Ceramico", "Low-metallic": "A basso contenuto metallico",
+  "Low-metallic (sport)": "A basso contenuto metallico (Sport)", "Semi-metallic": "Semimetallico",
+  "Solid": "Pieno", "Solid (coated)": "Pieno (rivestito)",
+  "Vented": "Ventilato", "Vented (coated)": "Ventilato (rivestito)",
+  "Vented & slotted": "Ventilato e scanalato", "Vented, drilled & slotted": "Ventilato, forato e scanalato",
+};
+export function productSpecValue(value: string, lang: Lang) {
+  return lang === "it" ? ITALIAN_SPEC_VALUES[value] ?? value : value;
 }

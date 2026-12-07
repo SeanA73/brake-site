@@ -32,10 +32,10 @@ export default async function Products({ params, searchParams }: Props) {
       <section className="section light"><div className="wrap">
         <SampleNotice t={t} />
         <div className="toolbar">
-          <div className="seg" role="group" aria-label="Category">
+          <div className="seg" role="group" aria-label={t("range.category")}>
             {(["pads", "discs"] as const).map((c) => <Link key={c} href={href({ cat: c })} scroll={false} aria-current={cat === c ? "true" : undefined} className={cat === c ? "on" : ""}>{t("cat." + c)}</Link>)}
           </div>
-          <LinkPills label="Product line" current={line} href={(v) => href({ line: v })} items={[["All", t("filter.all")], ...LINES.map((l) => [l, t("line." + l)] as [string, string])]} />
+          <LinkPills label={t("lines.title")} current={line} href={(v) => href({ line: v })} items={[["All", t("filter.all")], ...LINES.map((l) => [l, t("line." + l)] as [string, string])]} />
           {seg && <span className="chip">{t("filter.heavy")}<Link href={href({ seg: "" })} scroll={false} aria-label={t("filter.clear")}><Icon name="x" /></Link></span>}
           <span className="count">{t("products.count", { n: list.length })}</span>
         </div>

@@ -4,7 +4,7 @@ import { Icon } from "@/components/Icon";
 import { Arr, Badge, Photo, SampleNotice } from "@/components/ui";
 import { Gallery, Tabs } from "@/components/ProductTabs";
 import { getConfig } from "@/lib/config";
-import { extras, getProduct, matchesFor, pName, vehicles, DISC_SPECS, PAD_SPECS } from "@/lib/catalogue";
+import { extras, getProduct, matchesFor, pName, productSpecValue, vehicles, DISC_SPECS, PAD_SPECS } from "@/lib/catalogue";
 import { ctx, meta } from "@/lib/page";
 
 type Props = { params: Promise<{ lang: string; slug: string }> };
@@ -40,9 +40,9 @@ export default async function ProductPage({ params }: Props) {
       const v = p.specs.disc_thickness_mm; if (!v) return null;
       return <tr key={k}><th scope="row">{t("spec.dthick")}</th><td>{v}{p.specs.min_thickness_mm ? ` / ${p.specs.min_thickness_mm}` : ""} mm</td></tr>;
     }
-    const v = p.specs[k]; if (!v) return null;
+    const v = p.specs[k]; if (!v || (lang === "it" && k === "approval" && v.startsWith("["))) return null;
     const [label, unit] = SPEC_LABEL[k];
-    return <tr key={k}><th scope="row">{t(label)}</th><td>{v}{unit ? ` ${unit}` : ""}</td></tr>;
+    return <tr key={k}><th scope="row">{t(label)}</th><td>{productSpecValue(v, lang)}{unit ? ` ${unit}` : ""}</td></tr>;
   });
 
   const downloads: [string | null, string][] = [[p.datasheet_pdf, "dl.datasheet"], [p.fitting_pdf, "dl.fitting"], [p.cert_pdf, "dl.cert"]];
@@ -55,7 +55,7 @@ export default async function ProductPage({ params }: Props) {
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ld) }} />
       <section className="page-head" style={{ padding: "28px 0" }}><div className="wrap">
-        <nav className="crumbs" aria-label="Breadcrumb" style={{ margin: 0 }}><ol>
+        <nav className="crumbs" aria-label={t("about.breadcrumb.label")} style={{ margin: 0 }}><ol>
           <li><Link href={`/${lang}/products?cat=${p.category}`}>{t("products.title")}</Link></li>
           <li aria-current="page">{name} {p.part_number}</li>
         </ol></nav>

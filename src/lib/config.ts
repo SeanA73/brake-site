@@ -60,7 +60,7 @@ type Row = Record<string, string | null>;
 export const SETTING_FIELDS = [
   "brand", "accent", "phone", "email", "support_email", "address", "city", "whatsapp", "facebook", "instagram", "linkedin",
   "stat_parts", "stat_models", "stat_countries", "stat_years",
-  "hero_title_en", "hero_title_fr", "hero_title_ar", "hero_sub_en", "hero_sub_fr", "hero_sub_ar",
+  "hero_title_en", "hero_title_fr", "hero_title_ar", "hero_title_it", "hero_sub_en", "hero_sub_fr", "hero_sub_ar", "hero_sub_it",
 ] as const;
 
 /* Raw admin-saved values (null for anything not set). Never throws: a missing table or DB error means "use defaults". */
@@ -85,7 +85,7 @@ export const getConfig = cache(async (): Promise<SiteConfig> => {
   const s = await getSettingsRow();
   const v = (k: string, d: string) => (s[k] && s[k]!.trim() ? s[k]!.trim() : d);
   const accent = (s.accent && normalizeHex(s.accent)) || DEFAULT_ACCENT;
-  const langs = ["en", "fr", "ar"];
+  const langs = ["en", "fr", "ar", "it"];
   const pick = (p: string) => Object.fromEntries(langs.map((l) => [l, (s[`${p}_${l}`] || "").trim()]).filter(([, t]) => t));
   return {
     ...CONFIG,

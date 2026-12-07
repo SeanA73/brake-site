@@ -1,12 +1,13 @@
 "use client";
 import Link from "next/link";
-import { usePathname } from "next/navigation";
+import { usePathname, useSearchParams } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { Icon } from "./Icon";
 import { Logo } from "./Logo";
+import { LANGS } from "@/lib/i18n";
 
 type Props = { lang: string; brand: string; logo?: string | null; labels: Record<string, string>; nav: [string, string][]; products: [string, string][] };
-const LANG_NAMES: Record<string, string> = { en: "English", ar: "العربية", fr: "Français" };
+const LANG_NAMES: Record<string, string> = { en: "English", ar: "العربية", fr: "Français", it: "Italiano" };
 
 function useClickAway(open: boolean, close: () => void) {
   const ref = useRef<HTMLDivElement>(null);
@@ -23,6 +24,7 @@ function useClickAway(open: boolean, close: () => void) {
 
 export default function Header({ lang, brand, logo, labels, nav, products }: Props) {
   const path = usePathname() || `/${lang}`;
+  const searchParams = useSearchParams();
   const [menu, setMenu] = useState(false);
   const [prod, setProd] = useState(false);
   const [more, setMore] = useState(false);
@@ -45,7 +47,8 @@ export default function Header({ lang, brand, logo, labels, nav, products }: Pro
     on(); window.addEventListener("scroll", on, { passive: true });
     return () => window.removeEventListener("scroll", on);
   }, []);
-  const rest = path.replace(/^\/(en|ar|fr)/, "");
+  const rest = path.replace(/^\/(en|ar|fr|it)(?=\/|$)/, "");
+  const query = searchParams.toString();
   const isOn = (seg: string) => path === `/${lang}/${seg}` || path.startsWith(`/${lang}/${seg}/`);
   const exploreOn = isOn("technology");
   const dropdownKeys = (event: React.KeyboardEvent<HTMLDivElement>, close: () => void) => {
@@ -96,8 +99,8 @@ export default function Header({ lang, brand, logo, labels, nav, products }: Pro
                 {lang.toUpperCase()}<Icon name="down" className="caret" />
               </button>
               <div className="dd-menu dd-end" id="dd-lang" hidden={!lng}>
-                {["en", "ar", "fr"].map((l) => (
-                  <Link key={l} href={`/${l}${rest}`} hrefLang={l} lang={l} aria-current={l === lang ? "true" : undefined}>{LANG_NAMES[l]}</Link>
+                {LANGS.map((l) => (
+                  <Link key={l} href={`/${l}${rest}${query ? `?${query}` : ""}`} hrefLang={l} lang={l} aria-current={l === lang ? "true" : undefined}>{LANG_NAMES[l]}</Link>
                 ))}
               </div>
             </div>

@@ -1,4 +1,5 @@
 import type { Lang } from "./i18n";
+import { italianRangeProduct } from "./rangeIt";
 
 export type RangeGroup = "braking" | "drum" | "hydraulics" | "clutch" | "driveline" | "cooling";
 export type RangeProduct = {
@@ -44,10 +45,14 @@ const copy = {
   fr: {
     eyebrow: "NOTRE GAMME", first: "De la pédale", second: "à la roue.", lede: "Choisissez une gamme, puis trouvez la pièce adaptée à votre véhicule.", all: "Toutes", view: "Voir la gamme", find: "Trouver des pièces", make: "Marque", model: "Modèle", chooseMake: "Choisir une marque", chooseModel: "Choisir un modèle", axle: "Essieu", any: "Tous", search: "Trouver des pièces", ask: "Demander cette gamme", facts: "Caractéristiques", catalogue: "Catalogue", catalogueLead: "Consultez les références et applications Bravero.", catalogueButton: "Voir le catalogue", related: "Autres produits :", back: "Toutes les gammes", unavailable: "Cette gamme n’est pas encore consultable en ligne. Contactez notre équipe pour trouver la bonne référence.", groups: { braking: "Freins à disque", drum: "Freins à tambour", hydraulics: "Hydraulique de freinage", clutch: "Embrayage", driveline: "Transmission et roues", cooling: "Refroidissement moteur" },
   },
+  it: {
+    eyebrow: "LA NOSTRA GAMMA", first: "Dal pedale", second: "alla ruota.", lede: "Scegli una gamma, poi trova il ricambio esatto per il tuo veicolo.", all: "Tutte", view: "Scopri la gamma", find: "Trova i ricambi", make: "Marca", model: "Modello", chooseMake: "Scegli una marca", chooseModel: "Scegli un modello", axle: "Asse", any: "Qualsiasi", search: "Trova i ricambi", ask: "Chiedi informazioni su questa gamma", facts: "Dati principali", catalogue: "Catalogo", catalogueLead: "Consulta le referenze Bravero e le loro applicazioni.", catalogueButton: "Consulta il catalogo", related: "Altri prodotti:", back: "Tutte le gamme", unavailable: "Questa gamma non è ancora ricercabile online. Contatta il nostro team per trovare la referenza giusta.", groups: { braking: "Freni a disco", drum: "Freni a tamburo", hydraulics: "Idraulica freni", clutch: "Frizione", driveline: "Trasmissione e ruote", cooling: "Raffreddamento motore" },
+  },
   ar: {
     eyebrow: "مجموعتنا", first: "من الدواسة", second: "إلى العجلة.", lede: "اختر فئة المنتجات ثم اعثر على القطعة المناسبة لسيارتك.", all: "الكل", view: "عرض المجموعة", find: "ابحث عن القطع", make: "الشركة", model: "الطراز", chooseMake: "اختر الشركة", chooseModel: "اختر الطراز", axle: "المحور", any: "الكل", search: "ابحث عن القطع", ask: "استفسر عن هذه المجموعة", facts: "المواصفات الرئيسية", catalogue: "الكتالوج", catalogueLead: "تصفح مراجع وتطبيقات منتجات برافيرو.", catalogueButton: "عرض الكتالوج", related: "المزيد من", back: "جميع المجموعات", unavailable: "هذه المجموعة غير متاحة للبحث عبر الموقع بعد. تواصل مع فريقنا للعثور على المرجع المناسب.", groups: { braking: "الفرامل القرصية", drum: "الفرامل الأسطوانية", hydraulics: "هيدروليك الفرامل", clutch: "القابض", driveline: "ناقل الحركة والعجلات", cooling: "تبريد المحرك" },
   },
 } as const;
 
 export const rangeCopy = (lang: Lang) => copy[lang];
-export const rangeProduct = (slug: string) => rangeProducts.find((product) => product.slug === slug);
+export const localizedRangeProducts = (lang: Lang) => lang === "it" ? rangeProducts.map(italianRangeProduct) : rangeProducts;
+export const rangeProduct = (slug: string, lang?: Lang) => localizedRangeProducts(lang ?? "en").find((product) => product.slug === slug);

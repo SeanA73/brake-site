@@ -25,6 +25,18 @@ const copy = {
     partnerLead: "Rejoignez le réseau mondial de distribution BRAVERO et découvrez de nouvelles opportunités grâce à des solutions de freinage premium fabriquées en Italie.",
     partnerButton: "Devenir partenaire",
   },
+  it: {
+    made: "PRODOTTO IN ITALIA", catalogueNav: "Cataloghi", catalogueEyebrow: "CATALOGHI 2026–2027",
+    catalogueTitle: "Tutte le referenze. Due cataloghi.", catalogueLead: "Pastiglie e dischi freno con applicazioni suddivise per categoria di veicolo.",
+    passengerRange: "AUTO · SUV · FURGONI", passengerTitle: "Autovetture e veicoli commerciali leggeri",
+    commercialRange: "CAMION · AUTOBUS · RIMORCHI", commercialTitle: "Veicoli commerciali",
+    catalogueBrowse: "Consulta il catalogo", cataloguePdf: "Scarica il PDF", cataloguePending: "PDF disponibile a breve",
+    padsDescription: "Materiali d'attrito avanzati per una frenata potente e costante e una minore usura.",
+    discsDescription: "Dischi realizzati con precisione per gestire il calore e durare a lungo.",
+    partnerEyebrow: "DIVENTA PARTNER BRAVERO", partnerFirst: "Cresciamo", partnerSecond: "insieme",
+    partnerLead: "Entra nella rete di distribuzione internazionale BRAVERO e scopri nuove opportunità con soluzioni frenanti di qualità prodotte in Italia.",
+    partnerButton: "Diventa partner",
+  },
   ar: {
     made: "صُنعت في إيطاليا", catalogueNav: "الكتالوجات", catalogueEyebrow: "كتالوجات ٢٠٢٦–٢٠٢٧",
     catalogueTitle: "كل القطع. كتالوجان.", catalogueLead: "فحمات وأقراص الفرامل وتوافقها مع المركبات، مرتبة حسب فئة المركبة.",

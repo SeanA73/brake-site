@@ -41,8 +41,8 @@ export default async function PartFinder({ params, searchParams }: Props) {
         ) : (
           <>
             <div className="res-head">
-              <LinkPills label="Category" current={f.cat} href={(v) => href({ cat: v })} items={[["all", t("res.all")], ["pads", t("res.pads")], ["discs", t("res.discs")]]} />
-              <LinkPills label="Axle" current={f.pos} href={(v) => href({ pos: v })} items={[["all", t("res.both")], ["Front", t("res.front")], ["Rear", t("res.rear")]]} />
+              <LinkPills label={t("range.category")} current={f.cat} href={(v) => href({ cat: v })} items={[["all", t("res.all")], ["pads", t("res.pads")], ["discs", t("res.discs")]]} />
+              <LinkPills label={t("res.both")} current={f.pos} href={(v) => href({ pos: v })} items={[["all", t("res.both")], ["Front", t("res.front")], ["Rear", t("res.rear")]]} />
             </div>
             <h2 aria-live="polite" style={{ fontSize: 20, marginBottom: 18 }}>{list.length === 1 ? t("res.found1", { q: label }) : t("res.found", { n: list.length, q: label })}</h2>
             {list.length ? (

@@ -40,7 +40,7 @@ export function PageHead({ lang, t, title, sub, crumbs, children }: { lang: Lang
   return (
     <section className="page-head">
       <div className="wrap">
-        <nav className="crumbs" aria-label="Breadcrumb">
+        <nav className="crumbs" aria-label={t("about.breadcrumb.label")}>
           <ol>
             <li><Link href={`/${lang}`}>{t("bc.home")}</Link></li>
             {list.map(([label, href], i) => <li key={i} aria-current={href ? undefined : "page"}>{href ? <Link href={href}>{label}</Link> : label}</li>)}
@@ -137,7 +137,7 @@ export function NewsCard({ n, lang, t }: { n: News; lang: Lang; t: T }) {
       {n.image ? <img className="pimg" style={{ aspectRatio: "16/9", borderRadius: 0 }} src={n.image} alt="" loading="lazy" /> : <div className="ph">{t("ph.image")}</div>}
       <div className="body">
         <span><span className="tag">{t("tag." + n.tag)}</span></span>
-        <h3>{n.title[lang] || n.title.en}</h3>
+        <h3>{n.title[lang] || (lang === "it" ? "" : n.title.en)}</h3>
         <time dateTime={n.published_at}>{fmtDate(n.published_at, lang)}</time>
       </div>
     </Link>

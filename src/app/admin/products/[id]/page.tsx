@@ -47,6 +47,7 @@ export default async function EditProduct({ params, searchParams }: { params: Pr
           {inp("name_en", "Name (English)", p.name_en, { req: true })}
           {inp("name_fr", "Name (French)", p.name_fr)}
           {inp("name_ar", "Name (Arabic)", p.name_ar)}
+          {inp("name_it", "Name (Italian)", p.name_it)}
           <label className="check wide"><input type="checkbox" name="active" defaultChecked={p.active} /> Show on the website</label>
         </div></div>
 

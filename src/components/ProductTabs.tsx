@@ -31,7 +31,7 @@ export function Gallery({ photos, alt, labels }: { photos: string[]; alt: string
   return (
     <div className="gallery">
       {src(cur) ? <img className="pimg main" src={src(cur)} alt={alt} /> :
-        <div className="ph main" role="img" aria-label={alt}>{cur === 3 ? "[360°]" : labels.photo + (cur ? ` ${cur + 1}` : "")}</div>}
+        <div className="ph main" role="img" aria-label={alt}>{cur === 3 ? labels.view360 : labels.photo + (cur ? ` ${cur + 1}` : "")}</div>}
       <div className="thumbs">
         {slots.map((i) => (
           <button key={i} type="button" aria-pressed={cur === i} aria-label={`${alt} ${i + 1}`} onClick={() => setCur(i)}>

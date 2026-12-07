@@ -1,7 +1,7 @@
 "use client";
 import { useState } from "react";
 
-/* Interactive bits of the Appearance form: accent colour picker with live swatch, logo preview, and en/fr/ar hero tabs. */
+/* Interactive bits of the Appearance form: accent colour picker with live swatch, logo preview, and en/fr/ar/it hero tabs. */
 export function AccentField({ initial }: { initial: string }) {
   const [hex, setHex] = useState(initial);
   const valid = /^#([0-9a-f]{3}|[0-9a-f]{6})$/i.test(hex.trim());
@@ -32,7 +32,7 @@ export function LogoField({ current }: { current: string | null }) {
   );
 }
 
-const LANGS: [string, string, "ltr" | "rtl"][] = [["en", "English", "ltr"], ["fr", "French", "ltr"], ["ar", "Arabic", "rtl"]];
+const LANGS: [string, string, "ltr" | "rtl"][] = [["en", "English", "ltr"], ["fr", "French", "ltr"], ["ar", "Arabic", "rtl"], ["it", "Italian", "ltr"]];
 export function HeroFields({ title, sub }: { title: Record<string, string>; sub: Record<string, string> }) {
   const [tab, setTab] = useState("en");
   return (

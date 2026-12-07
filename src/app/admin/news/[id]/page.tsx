@@ -10,7 +10,7 @@ export default async function EditNews({ params, searchParams }: { params: Promi
   const { id } = await params;
   const n: Partial<News> | null = id === "new" ? { tag: "new", published: true, title: {}, body: {}, published_at: new Date().toISOString().slice(0, 10) } : await getNews({ id: Number(id) });
   if (!n) notFound();
-  const langs: [string, string, "ltr" | "rtl"][] = [["en", "English", "ltr"], ["fr", "French", "ltr"], ["ar", "Arabic", "rtl"]];
+  const langs: [string, string, "ltr" | "rtl"][] = [["en", "English", "ltr"], ["fr", "French", "ltr"], ["ar", "Arabic", "rtl"], ["it", "Italian", "ltr"]];
   return (
     <Shell title={id === "new" ? "New article" : n.title!.en} sp={await searchParams}>
       <ActionForm action={saveNews}>
@@ -26,7 +26,7 @@ export default async function EditNews({ params, searchParams }: { params: Promi
           </div>
         </div></div>
         {langs.map(([l, label, dir]) => (
-          <div key={l} className="afs"><h2>{label}{l === "en" ? " (required)" : " (optional: falls back to English)"}</h2>
+          <div key={l} className="afs"><h2>{label}{l === "en" ? " (required)" : l === "it" ? " (required to show on Italian pages)" : " (optional: falls back to English)"}</h2>
             <div className="field"><label htmlFor={"title_" + l}>Title</label><input className="input" dir={dir} id={"title_" + l} name={"title_" + l} defaultValue={n.title?.[l] || ""} required={l === "en"} /></div>
             <div className="field"><label htmlFor={"body_" + l}>Text (leave an empty line between paragraphs)</label><textarea className="input" dir={dir} id={"body_" + l} name={"body_" + l} rows={10} defaultValue={n.body?.[l] || ""} required={l === "en"} /></div>
           </div>

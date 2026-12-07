@@ -42,7 +42,7 @@ export default async function LangLayout({ children, params }: { children: React
       <main id="main" tabIndex={-1}>{children}</main>
       <footer className="footer"><div className="wrap">
         <div className="fcols br-footer-cols">
-          <div><Link className="logo" href={L("")} aria-label={`${config.brand} home`}><Logo brand={config.brand} src={config.logo} /></Link><p className="f-tag">{COMPANY_CONTACT.name}</p></div>
+          <div><Link className="logo" href={L("")} aria-label={`${config.brand}: ${t("nav.home")}`}><Logo brand={config.brand} src={config.logo} /></Link><p className="f-tag">{COMPANY_CONTACT.name}</p></div>
           <div><h2 className="f-h">{t("ft.quick")}</h2><ul>
             <li><Link href={L("/about")}>{t("nav.about")}</Link></li><li><Link href={L("/contact")}>{t("nav.contact")}</Link></li>
             <li><Link href={L("/partner")}>{t("nav.partner")}</Link></li><li><Link href={L("/terms")}>{t("ft.terms")}</Link></li>
@@ -56,7 +56,7 @@ export default async function LangLayout({ children, params }: { children: React
           <CookieSettingsButton label={t("ft.cookies")} />
         </div>
       </div></footer>
-      <CookieConsent gaId={config.gaId} privacyHref={L("/privacy")} labels={{ text: t("ck.text"), accept: t("ck.accept"), decline: t("ck.decline"), privacy: t("ft.privacy") }} />
+      <CookieConsent gaId={config.gaId} privacyHref={L("/privacy")} labels={{ consent: t("ck.consent"), text: t("ck.text"), accept: t("ck.accept"), decline: t("ck.decline"), privacy: t("ft.privacy") }} />
     </body>
   </html>;
 }

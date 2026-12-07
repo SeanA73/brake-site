@@ -1,9 +1,9 @@
 # [BRAND] — Brake pads & discs website
 
-A multilingual (English / Arabic right-to-left / French) product catalogue and lead-generation site with an admin panel.
+A multilingual (English / Arabic right-to-left / French / Italian) product catalogue and lead-generation site with an admin panel.
 No shop, cart or prices: visitors find the right part, then send an inquiry or contact a distributor.
 
-**Design:** Bravero dark and light sections with yellow `#F7C600` accents, Manrope headings and body text, and Noto Sans Arabic for Arabic. Theme styles are in `src/app/theme.css`.
+**Design:** Bravero dark and light sections with yellow `#F7C600` accents, Saira headings and body text. Theme styles are in `src/app/theme.css`.
 
 **Stack:** Next.js 16 (React 19, server-rendered pages) · PostgreSQL (Supabase or self-hosted) · Nodemailer (SMTP) · plain CSS.
 
@@ -11,7 +11,7 @@ No shop, cart or prices: visitors find the right part, then send an inquiry or c
 
 ## What's included
 
-**Public site** (`/en`, `/ar`, `/fr`)
+**Public site** (`/en`, `/ar`, `/fr`, `/it`)
 - Home, Products (brake pads and discs), Product detail, Part Finder, Technology & Quality, Where to Buy, Become a Partner, Check authenticity, Contact Us, About Us, News, Privacy, and Terms & Conditions. The Contact form stores inquiries in PostgreSQL and sends email when SMTP is configured.
 - Every page has its own title, description, canonical link and hreflang alternates. `sitemap.xml` and `robots.txt` are generated from the database.
 - Cookie banner: Google Analytics only loads after the visitor accepts.
@@ -20,7 +20,7 @@ No shop, cart or prices: visitors find the right part, then send an inquiry or c
 - Inquiries inbox (quotes + distributor applications), with status and CSV export. Every submission is stored and emailed to sales.
 - Products: add / edit / hide / delete, vehicles, OE and competitor numbers, specs, photos and PDFs.
 - CSV import / export for products, fitment, distributors and authenticity codes, with row-by-row error reports. Exports use the same columns, so they double as templates.
-- Distributors, News (EN/FR/AR), Authenticity codes (with "times checked" to spot copied boxes), Documents (catalogue, certificates, mechanic guides), Admin users & password.
+- Distributors, News (EN/FR/AR/IT), Authenticity codes (with "times checked" to spot copied boxes), Documents (catalogue, certificates, mechanic guides), Admin users & password.
 
 **Automatic catalogue logic**
 - Make › Model › Year menus are built from the fitment data.
@@ -38,6 +38,7 @@ npm install
 cp .env.example .env          # then set DATABASE_URL (and the rest when ready)
 npm run db:schema             # create tables
 npm run db:seed               # load the sample data in /data
+npm run db:italian            # backfill Italian names and the translated news article
 npm run admin:create -- you@yourbrand.com "a-long-password"
 npm run dev                   # http://localhost:3000  ·  admin: http://localhost:3000/admin
 ```
@@ -74,7 +75,7 @@ sudo certbot --nginx -d yourbrand.com -d www.yourbrand.com
 crontab -e   →   0 3 * * * /var/www/brake-site/deploy/backup.sh
 ```
 
-**Updating the code later:** upload the changes, then `npm ci && npm run build && pm2 restart brake-site`.
+**Updating the code later:** upload the changes, then `npm ci && npm run db:schema && npm run db:italian && npm run build && pm2 restart brake-site`.
 
 Uploaded photos and PDFs are stored in `UPLOAD_DIR` (default `./uploads`). Keep that folder when redeploying.
 
@@ -131,3 +132,5 @@ src/components/Logo.tsx  logo mark (SVG) — replace with the final artwork if n
 db/schema.sql          database tables
 data/                  sample CSV / JSON loaded by `npm run db:seed`
 ```
+
+Italian product names, news copy, and homepage hero overrides can be edited in Admin. The Italian news page shows only published stories with both an Italian title and body. The sample stories suv-range and trade-show still need Italian copy; add it in Admin before publishing them in Italian.

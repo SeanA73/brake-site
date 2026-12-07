@@ -55,7 +55,7 @@ export default async function Home({ params }: LangParams) {
       </article>)}</div>
     </div></section>
     <section className="br-partner-band" aria-labelledby="partner-heading"><div className="wrap"><div className="br-partner-panel">
-      <div className="br-partner-image"><img src="/images/bravero-partner-reference.jpg" alt="Business partners shaking hands" loading="lazy" /></div>
+      <div className="br-partner-image"><img src="/images/bravero-partner-reference.jpg" alt={lang === "it" ? "Partner commerciali che si stringono la mano" : "Business partners shaking hands"} loading="lazy" /></div>
       <div className="br-partner-copy"><p className="br-section-eyebrow">{home.partnerEyebrow}</p><h2 id="partner-heading">{home.partnerFirst} <span>{home.partnerSecond}</span></h2><p>{home.partnerLead}</p><Link className="btn btn-red" href={L("/partner")}>{home.partnerButton}<Icon name="arrow" className="flip" /></Link></div>
     </div></div></section>
   </>;

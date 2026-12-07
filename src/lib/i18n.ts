@@ -1,5 +1,6 @@
-/* UI text in English, French and Arabic. Missing keys fall back to English. */
-export const LANGS = ["en", "ar", "fr"] as const;
+/* UI text in English, French, Arabic and Italian. */
+import { IT } from "./it";
+export const LANGS = ["en", "ar", "fr", "it"] as const;
 export type Lang = (typeof LANGS)[number];
 export function isLang(l: string): l is Lang { return (LANGS as readonly string[]).includes(l); }
 const I18N: Record<string, Record<string, string>> = {
@@ -778,3 +779,12 @@ const ABOUT_COPY: Record<string, Record<string, string>> = {
   },
 };
 for (const lang of Object.keys(ABOUT_COPY)) Object.assign(I18N[lang], ABOUT_COPY[lang]);
+I18N.it = IT;
+
+I18N.en["ck.consent"] = "Cookie consent";
+I18N.fr["ck.consent"] = "Consentement aux cookies";
+I18N.ar["ck.consent"] = "الموافقة على ملفات تعريف الارتباط";
+
+Object.assign(I18N.en, { "err.notfound": "This page could not be found.", "err.home": "Home" });
+Object.assign(I18N.fr, { "err.notfound": "Cette page est introuvable.", "err.home": "Accueil" });
+Object.assign(I18N.ar, { "err.notfound": "تعذر العثور على هذه الصفحة.", "err.home": "الرئيسية" });

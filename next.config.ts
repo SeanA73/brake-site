@@ -11,7 +11,7 @@ const nextConfig: NextConfig = {
     return [
       { source: "/", destination: "/en", permanent: false },
       { source: "/products", destination: "/en/products", permanent: false },
-      ...["en", "fr", "ar"].flatMap((lang) => [
+      ...["en", "fr", "ar", "it"].flatMap((lang) => [
         { source: `/${lang}/quote`, destination: `/${lang}/contact`, permanent: true },
         { source: `/${lang}/distributors`, destination: `/${lang}/partner`, permanent: true },
       ]),

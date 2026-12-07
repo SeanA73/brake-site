@@ -12,7 +12,7 @@ const group = (s: Record<string, string | null>, fields: F[]) => fields.map(([k,
 
 export default async function Settings({ searchParams }: { searchParams: AdminSP }) {
   const s = await getSettingsRow();
-  const pick = (p: string) => Object.fromEntries(["en", "fr", "ar"].map((l) => [l, s[`${p}_${l}`] || ""]));
+  const pick = (p: string) => Object.fromEntries(["en", "fr", "ar", "it"].map((l) => [l, s[`${p}_${l}`] || ""]));
   return (
     <Shell title="Appearance" sub="Change your brand, colours, logo and contact details. Blank fields use the default from .env." sp={await searchParams}>
       <ActionForm action={saveSettings}>

@@ -9,7 +9,8 @@ export async function generateMetadata({ params }: LangParams) {
 
 export default async function NewsList({ params }: LangParams) {
   const { lang, t } = await ctx(params);
-  const news = await listNews();
+  const allNews = await listNews();
+  const news = lang === "it" ? allNews.filter((n) => n.title.it?.trim() && n.body.it?.trim()) : allNews;
   return (
     <>
       <PageHead lang={lang} t={t} title={t("news.page")} sub={t("news.sub")} />

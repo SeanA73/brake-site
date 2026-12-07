@@ -8,6 +8,7 @@
     "start": "next start -p 3001",
     "db:check": "tsx scripts/db-check.ts",
     "db:schema": "tsx scripts/db-schema.ts",
+    "db:italian": "tsx scripts/backfill-italian.ts",
     "db:seed": "tsx scripts/seed.ts",
     "admin:create": "tsx scripts/create-admin.ts",
     "typecheck": "tsc --noEmit"

@@ -3,7 +3,7 @@
 import { useEffect, useId, useRef, useState } from "react";
 import Link from "next/link";
 import type { Lang } from "@/lib/i18n";
-import { rangeCopy, rangeGroups, rangeProducts, type RangeProduct, type RangeGroup } from "@/lib/range";
+import { rangeCopy, rangeGroups, localizedRangeProducts, type RangeProduct, type RangeGroup } from "@/lib/range";
 import { rangeCardAccent, rangeCardShape, rangeCardSpine } from "@/lib/rangeCardPaths";
 
 function RangeCard({ product, lang, view }: { product: RangeProduct; lang: Lang; view: string }) {
@@ -39,7 +39,7 @@ function RangeCard({ product, lang, view }: { product: RangeProduct; lang: Lang;
   </Link>;
 }
 
-export default function BraveroRange({ lang, products = rangeProducts, compact = false }: { lang: Lang; products?: RangeProduct[]; compact?: boolean }) {
+export default function BraveroRange({ lang, products = localizedRangeProducts(lang), compact = false }: { lang: Lang; products?: RangeProduct[]; compact?: boolean }) {
   const copy = rangeCopy(lang);
   const [filter, setFilter] = useState<RangeGroup | "all">("all");
   const groups = rangeGroups.filter((group) => products.some((product) => product.group === group));
