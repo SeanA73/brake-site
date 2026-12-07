@@ -732,3 +732,49 @@ const APPROVED_COPY: Record<string, Record<string, string>> = {
   },
 };
 for (const lang of Object.keys(APPROVED_COPY)) Object.assign(I18N[lang], APPROVED_COPY[lang]);
+
+const ABOUT_COPY: Record<string, Record<string, string>> = {
+  en: {
+    "about.breadcrumb.label": "Breadcrumb",
+    "about.hero.first": "Brake", "about.hero.second": "brave.",
+    "about.hero.sub": "The story behind a name that means true.",
+    "about.hero.alt": "Yellow, white and black racing shoes against a dark background",
+    "about.story.eyebrow": "OUR STORY", "about.story.heading": "True braking, from Italy.",
+    "about.story.p1": "Bravero means “true” in Italian, and it's the promise behind every brake pad and disc that carries our name. Our parts are produced in Italy, where braking has been a craft for generations, and every reference in our range is developed to one standard:",
+    "about.story.p1.strong": "the original part it replaces.",
+    "about.story.p2": "That standard guides everything we make. Our discs come vented, solid, coated, drilled or slotted, exactly as each vehicle was designed, and our pads are matched to the vehicle and axle they're made for. Every Bravero reference is linked to its exact vehicles and original equipment numbers,",
+    "about.story.p2.strong": "so the right part goes on the first time.",
+    "about.story.p3": "From city cars to trucks, buses and trailers, Bravero is built for every road and for every distributor who carries our name.",
+    "about.closing.first": "Nothing generic.", "about.closing.second": "Nothing approximate.", "about.signoff.new": "True braking.",
+    "about.cta.heading": "Find the right part.", "about.cta.text": "Every Bravero reference, organised by vehicle, in our catalogues.", "about.cta.link": "Explore our catalogues",
+  },
+  fr: {
+    "about.breadcrumb.label": "Fil d’Ariane",
+    "about.hero.first": "Freinez", "about.hero.second": "avec audace.",
+    "about.hero.sub": "L’histoire d’un nom qui signifie vrai.",
+    "about.hero.alt": "Chaussures de course jaunes, blanches et noires sur fond sombre",
+    "about.story.eyebrow": "NOTRE HISTOIRE", "about.story.heading": "Le vrai freinage, venu d’Italie.",
+    "about.story.p1": "Bravero signifie « vrai » en italien. C’est la promesse portée par chaque plaquette et disque de frein à notre nom. Nos pièces sont produites en Italie, où le freinage est un savoir-faire depuis des générations. Chaque référence de notre gamme est développée selon une seule norme :",
+    "about.story.p1.strong": "la pièce d’origine qu’elle remplace.",
+    "about.story.p2": "Cette norme guide tout ce que nous fabriquons. Nos disques sont ventilés, pleins, revêtus, percés ou rainurés, selon la conception de chaque véhicule. Nos plaquettes sont adaptées au véhicule et à l’essieu auxquels elles sont destinées. Chaque référence Bravero est liée aux véhicules exacts et aux numéros d’équipement d’origine,",
+    "about.story.p2.strong": "pour que la bonne pièce soit montée du premier coup.",
+    "about.story.p3": "Des citadines aux camions, bus et remorques, Bravero est fait pour toutes les routes et pour chaque distributeur qui porte notre nom.",
+    "about.closing.first": "Rien de générique.", "about.closing.second": "Rien d’approximatif.", "about.signoff.new": "Le vrai freinage.",
+    "about.cta.heading": "Trouvez la bonne pièce.", "about.cta.text": "Chaque référence Bravero, classée par véhicule, dans nos catalogues.", "about.cta.link": "Explorer nos catalogues",
+  },
+  ar: {
+    "about.breadcrumb.label": "مسار التنقل",
+    "about.hero.first": "اكبح", "about.hero.second": "بجرأة.",
+    "about.hero.sub": "القصة وراء اسم يعني الحقيقة.",
+    "about.hero.alt": "حذاءا سباق بالأصفر والأبيض والأسود على خلفية داكنة",
+    "about.story.eyebrow": "قصتنا", "about.story.heading": "كبح حقيقي، من إيطاليا.",
+    "about.story.p1": "يعني اسم برافيرو «حقيقي» بالإيطالية، وهو الوعد الذي تحمله كل فحمة وقرص فرامل يحملان اسمنا. تُنتج قطعنا في إيطاليا، حيث يُعدّ صنع الفرامل حرفة توارثتها الأجيال. وتُطوَّر كل قطعة في مجموعتنا وفق معيار واحد:",
+    "about.story.p1.strong": "القطعة الأصلية التي تحل محلها.",
+    "about.story.p2": "يوجّه هذا المعيار كل ما نصنعه. تأتي أقراصنا مهواة أو مصمتة أو مطلية أو مثقوبة أو مشقوقة، وفق تصميم كل مركبة. وتُطابق فحماتنا المركبة والمحور المخصّصة لهما. وترتبط كل قطعة من برافيرو بالمركبات المناسبة لها وأرقام المعدات الأصلية،",
+    "about.story.p2.strong": "حتى تُركّب القطعة الصحيحة من المرة الأولى.",
+    "about.story.p3": "من سيارات المدن إلى الشاحنات والحافلات والمقطورات، صُنعت برافيرو لكل طريق ولكل موزّع يحمل اسمنا.",
+    "about.closing.first": "لا شيء عام.", "about.closing.second": "لا شيء تقريبي.", "about.signoff.new": "كبح حقيقي.",
+    "about.cta.heading": "اعثر على القطعة المناسبة.", "about.cta.text": "كل قطعة من برافيرو مرتبة حسب المركبة في كتالوجاتنا.", "about.cta.link": "استكشف كتالوجاتنا",
+  },
+};
+for (const lang of Object.keys(ABOUT_COPY)) Object.assign(I18N[lang], ABOUT_COPY[lang]);
