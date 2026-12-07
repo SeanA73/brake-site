@@ -41,10 +41,10 @@ const copy: Record<Lang, { eyebrow: string; heading: string; accent: string; lea
 };
 
 function ProofVisual({ kind }: { kind: Proof }) {
-  if (kind === "fit") return <div className="brv-why-visual brv-why-visual-fit"><img src="/images/bravero-range/why-disc.webp" alt="" /><img src="/images/bravero-range/why-caliper.webp" alt="" /></div>;
-  if (kind === "checked") return <div className="brv-why-visual brv-why-checks" aria-hidden="true">{Array.from({ length: 10 }, (_, i) => <span key={i}>✓</span>)}</div>;
+  if (kind === "fit") return <div className="brv-why-visual brv-why-visual-fit" aria-label="Digital caliper measures disc thickness variation at 0.015 millimetres"><svg viewBox="0 0 230 120" role="img" aria-hidden="true"><rect className="brv-cal-disc" x="44" y="58" width="16" height="56" rx="3"/><rect className="brv-cal-beam" x="10" y="26" width="214" height="14" rx="3"/><path className="brv-cal-jaw" d="M30 26 H44 V112 H36 L30 104 Z"/><g className="brv-cal-slider"><path className="brv-cal-jaw" d="M60 26 H74 V104 L68 112 H60 Z"/><rect className="brv-cal-body" x="60" y="6" width="118" height="52" rx="8"/><rect className="brv-cal-screen" x="70" y="14" width="80" height="32" rx="4"/><text className="brv-cal-digits" x="74" y="37">0.015</text><text className="brv-cal-unit" x="133" y="37">mm</text><circle className="brv-cal-ok" cx="166" cy="30" r="7"/></g></svg></div>;
+  if (kind === "checked") return <div className="brv-why-visual brv-why-checks" aria-hidden="true"><span className="brv-why-scan"/>{Array.from({ length: 10 }, (_, i) => <span className="brv-why-check" style={{ transitionDelay: `${0.6 + i * 0.12}s` }} key={i}>✓</span>)}</div>;
   if (kind === "noise") return <div className="brv-why-visual brv-why-wave" aria-hidden="true"><svg viewBox="0 0 400 50" preserveAspectRatio="none"><path d="M0 25 Q20 2 40 25 T80 25 T120 25 T160 25 T200 25 T240 25 T280 25 T320 25 T360 25 T400 25" /><path d="M0 25 Q20 19 40 25 T80 25 T120 25 T160 25 T200 25 T240 25 T280 25 T320 25 T360 25 T400 25" /></svg></div>;
-  return <div className="brv-why-visual brv-why-meter" aria-hidden="true"><span /><i /></div>;
+  return <div className="brv-why-visual brv-why-meter" aria-hidden="true"><span /><i /><b>Level N · 0.5%</b></div>;
 }
 
 export default function WhyBravero({ lang }: { lang: Lang }) {
@@ -54,20 +54,19 @@ export default function WhyBravero({ lang }: { lang: Lang }) {
     <div className="brv-why-intro"><p className="brv-why-eyebrow">{data.eyebrow}</p><h2 id="brv-why-heading">{data.heading} <span>{data.accent}</span></h2><p>{data.lead}</p></div>
     <div className="brv-why-grid">{data.features.map((feature, index) => {
       const expanded = open === index;
-      return <article className={`brv-why-card${expanded ? " is-open" : ""}`} key={feature.proof} onMouseEnter={() => setOpen(index)} onMouseLeave={() => setOpen((current) => current === index ? null : current)}>
-        <button className="brv-why-cover" type="button" aria-expanded={expanded} aria-controls={`brv-why-detail-${index}`} onClick={() => setOpen(expanded ? null : index)}>
-          <span className="brv-why-cover-icon" aria-hidden="true"><img src="/images/bravero-range/why-disc.webp" alt="" /></span>
-          <span className="brv-why-cover-copy"><strong>{feature.first} <em>{feature.second}</em></strong><span>{feature.short}</span></span>
-          <span className="brv-why-toggle" aria-hidden="true">{expanded ? "−" : "+"}</span>
-        </button>
+      return <article className={`brv-why-card${expanded ? " is-open" : ""}`} key={feature.proof} onMouseEnter={() => setOpen(index)} onMouseLeave={() => setOpen((current) => current === index ? null : current)} onKeyDown={(event) => { if (event.key === "Escape") setOpen(null); }}>
         <div className="brv-why-detail" id={`brv-why-detail-${index}`} inert={!expanded} aria-hidden={!expanded}>
-          <div className="brv-why-detail-inner"><p className="brv-why-category">{feature.category}</p><h3>{feature.first} <span>{feature.second}</span></h3><p>{feature.lead}</p>
-            <dl>{feature.specs.map(([key, value]) => <div key={key}><dt>{key}</dt><dd>{value}</dd></div>)}</dl>
+          <div className="brv-why-detail-inner"><button className="brv-why-close" type="button" onClick={() => setOpen(null)} aria-label={`Close ${feature.first} ${feature.second} details`}>×</button><div className="brv-why-detail-base"><p className="brv-why-category">{feature.category}</p><h3>{feature.first} <span>{feature.second}</span></h3><p>{feature.lead}</p></div>
+            <div className="brv-why-more"><div className="brv-why-more-inner"><dl>{feature.specs.map(([key, value]) => <div key={key}><dt>{key}</dt><dd>{value}</dd></div>)}</dl>
             <div className="brv-why-proof"><strong>{feature.figure}<small>{feature.unit}</small></strong><span>{feature.caption}</span></div>
             <ProofVisual kind={feature.proof} />
-            <Link href={`/${lang}${feature.href}`}>{feature.action} <span aria-hidden="true">→</span></Link>
+            <Link href={`/${lang}${feature.href}`}>{feature.action} <span aria-hidden="true">→</span></Link></div></div>
           </div>
         </div>
+        <button className="brv-why-cover" type="button" aria-expanded={expanded} aria-controls={`brv-why-detail-${index}`} tabIndex={expanded ? -1 : 0} onClick={() => setOpen(expanded ? null : index)}>
+          <span className="brv-why-cover-icon" aria-hidden="true"><span className="brv-why-disc-roll"><img className="brv-why-disc-spin" src="/images/bravero-range/why-disc.webp" alt="" /></span><img className="brv-why-caliper" src="/images/bravero-range/why-caliper.webp" alt="" /></span>
+          <span className="brv-why-cover-copy"><strong>{feature.first} <em>{feature.second}</em></strong><span>{feature.short}</span></span>
+        </button>
       </article>;
     })}</div>
   </div></section>;
