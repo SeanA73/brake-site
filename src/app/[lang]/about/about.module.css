@@ -8,7 +8,6 @@
 .heroCopy>p{max-width:29ch;margin:34px 0 0;color:#3a4448;font-size:clamp(18px,1.65vw,22px);line-height:1.5}
 .heroRule{display:block;width:72px;height:5px;margin-top:44px;background:#f7c600}
 .heroVisual{position:relative;align-self:stretch;display:flex;align-items:flex-end;justify-content:center;min-width:0;isolation:isolate}
-.heroVisual::before{content:"";position:absolute;z-index:-1;width:min(94%,610px);aspect-ratio:1;bottom:5%;left:9%;border-radius:50%;background:radial-gradient(circle at 48% 45%,#fff6cf 0%,#f6eab3 54%,#eee9d8 72%,transparent 73%);opacity:.9}
 .heroVisual img{display:block;position:relative;width:min(115%,760px);max-width:none;height:auto;margin-bottom:-1px;object-fit:contain;filter:drop-shadow(0 18px 18px rgba(23,27,28,.13))}
 .story{background:#fff;color:#111820;padding-block:clamp(76px,8vw,120px) clamp(86px,8vw,120px)}
 .storyTop{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(48px,8vw,130px);align-items:start}
@@ -33,7 +32,7 @@
 .ctaLink:hover{background:#303b43;transform:translateY(-2px)}.ctaLink:focus-visible,.breadcrumb a:focus-visible{outline:3px solid #f7c600;outline-offset:4px}
 .ctaLink span{color:#f7c600;font-size:23px;line-height:1}
 @media(max-width:900px){.heroGrid{min-height:500px;gap:22px}.hero h1{font-size:clamp(60px,8vw,92px)}.heroVisual img{width:120%}.storyTop{gap:50px}.storyBody{gap:44px}}
-@media(max-width:700px){.heroGrid{grid-template-columns:1fr;gap:0}.heroCopy{padding-block:48px 4px}.breadcrumb{margin-bottom:30px}.hero h1{font-size:clamp(60px,13vw,86px)}.heroCopy>p{margin-top:26px}.heroRule{margin-top:28px}.heroVisual{min-height:0;max-height:430px;margin-inline:-4vw}.heroVisual::before{width:min(88%,510px);bottom:-5%;left:10%}.heroVisual img{width:min(118%,620px)}.storyTop,.storyBody{grid-template-columns:1fr;gap:28px}.storyHeading h2{max-width:15ch}.storyLead{margin:0}.storyBody{margin-top:48px;padding-top:27px}.storyBody p:last-child{max-width:52ch}.manifestoInner{align-items:flex-start;flex-direction:column;gap:28px}.ctaInner{align-items:flex-start;flex-direction:column}.ctaLink{min-width:min(100%,290px)}}
+@media(max-width:700px){.heroGrid{grid-template-columns:1fr;gap:0}.heroCopy{padding-block:48px 4px}.breadcrumb{margin-bottom:30px}.hero h1{font-size:clamp(60px,13vw,86px)}.heroCopy>p{margin-top:26px}.heroRule{margin-top:28px}.heroVisual{min-height:0;max-height:430px;margin-inline:-4vw}.heroVisual img{width:min(118%,620px)}.storyTop,.storyBody{grid-template-columns:1fr;gap:28px}.storyHeading h2{max-width:15ch}.storyLead{margin:0}.storyBody{margin-top:48px;padding-top:27px}.storyBody p:last-child{max-width:52ch}.manifestoInner{align-items:flex-start;flex-direction:column;gap:28px}.ctaInner{align-items:flex-start;flex-direction:column}.ctaLink{min-width:min(100%,290px)}}
 @media(max-width:420px){.heroCopy{padding-top:36px}.hero h1{font-size:clamp(57px,14vw,70px)}.heroVisual{margin-inline:-5vw}.story{padding-block:64px 72px}.storyHeading h2{font-size:42px}.manifestoText{font-size:39px}.ctaLink{width:100%}}
 [dir=rtl] .hero h1,[dir=rtl] .storyHeading h2,[dir=rtl] .manifestoText,[dir=rtl] .cta h2{letter-spacing:0}
 [dir=rtl] .ctaLink span{transform:scaleX(-1)}
