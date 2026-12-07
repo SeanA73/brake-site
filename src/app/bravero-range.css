@@ -106,21 +106,25 @@
 .site .brv-range-group{margin-top:38px}
 .site .brv-range-group h3{display:flex;align-items:center;gap:12px;margin:0 0 16px;color:#111820;font-size:22px;font-weight:800;letter-spacing:.03em;text-transform:uppercase}
 .site .brv-range-group h3 small{color:var(--accent);font-size:12px}
-.site .brv-range-group h3::after{content:"";flex:1;height:1px;background:#dfe3e8}
+.site .brv-range-group h3::after{content:"";flex:1;height:1.5px;background:#dfe3e8}
 .site .brv-range-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
 .site .brv-range-grid-featured{grid-template-columns:repeat(2,minmax(0,1fr));margin-bottom:22px}
 .site .brv-card{display:block;min-width:0;text-decoration:none;transition:transform .35s cubic-bezier(.2,.7,.2,1)}
 .site .brv-card svg{display:block;width:100%;height:auto;overflow:visible}
 .site .brv-card-fill{fill:#fff}
 .site .brv-card-outline{fill:none;stroke:#d8dde3;stroke-width:24}
-.site .brv-card-accent{fill:none;stroke:#f7c600;stroke-width:24;stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset .6s ease}
-.site .brv-card-image{transition:transform .4s cubic-bezier(.2,.7,.2,1);transform-origin:center}
+.site .brv-card-featured .brv-card-outline{stroke-width:20}
+.site .brv-card-accent{fill:var(--accent);stroke:var(--accent);stroke-width:1}
+.site .brv-card-reveal{fill:none;stroke:#fff;stroke-width:130;stroke-dasharray:1 1;stroke-dashoffset:1;transition:stroke-dashoffset .6s cubic-bezier(.55,0,.45,1)}
+.site .brv-card-image{transition:transform .5s cubic-bezier(.2,.7,.2,1);transform-box:fill-box;transform-origin:center}
 .site .brv-card-name{font-family:var(--font-head);font-weight:800;fill:#0b0b0b}
 .site .brv-card-name-accent{fill:var(--accent)}
-.site .brv-card-more{font-family:var(--font-body);font-size:40px;font-weight:700;letter-spacing:2px;fill:#8a8f98}
-.site .brv-card:hover,.site .brv-card:focus-visible{transform:translateY(-3px)}
-.site .brv-card:hover .brv-card-accent,.site .brv-card:focus-visible .brv-card-accent{stroke-dashoffset:0}
-.site .brv-card:hover .brv-card-image,.site .brv-card:focus-visible .brv-card-image{transform:scale(1.04)}
+.site .brv-card-more{font-family:var(--font-body);font-size:40px;font-weight:700;letter-spacing:3px;fill:#8a8f98;transition:fill .3s}
+.site .brv-card-featured .brv-card-more{font-size:32px}
+.site .brv-card:hover,.site .brv-card:focus-visible{transform:none}
+.site .brv-card:hover .brv-card-reveal,.site .brv-card:focus-visible .brv-card-reveal{stroke-dashoffset:0;transition:stroke-dashoffset .9s cubic-bezier(.65,0,.35,1)}
+.site .brv-card:hover .brv-card-image,.site .brv-card:focus-visible .brv-card-image{transform:scale(1.06)}
+.site .brv-card:hover .brv-card-more,.site .brv-card:focus-visible .brv-card-more{fill:#0b0b0b}
 .site .brv-card:focus-visible{outline:3px solid #f7c600;outline-offset:5px;border-radius:14px}
 
 .site .brv-detail-hero{background:radial-gradient(ellipse at 80% 40%,#1e1e1e 0%,#0b0b0b 60%);color:#fff;padding:24px 0 70px}
@@ -164,7 +168,7 @@
 @media(max-width:1000px){.site .brv-range-grid,.site .brv-range-compact .brv-range-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.site .brv-detail-finder-row{grid-template-columns:repeat(2,minmax(0,1fr))}.site .brv-why-cover{padding-inline:45px 38px}}
 @media(max-width:760px){.site .brv-why-grid,.site .brv-detail-hero-grid,.site .brv-detail-panels{grid-template-columns:1fr}.site .brv-detail-hero-grid{gap:28px}.site .brv-detail-image{min-height:240px}.site .brv-detail-contact{align-items:flex-start;flex-direction:column}}
 @media(max-width:600px){.site .brv-range-grid,.site .brv-range-grid-featured,.site .brv-range-compact .brv-range-grid{grid-template-columns:1fr}.site .brv-range-group{margin-top:32px}.site .brv-range-chips{flex-wrap:nowrap;width:100%;overflow-x:auto;padding-bottom:8px}.site .brv-range-chips button{flex:none}.site .brv-why-cover{min-height:128px;padding:18px 34px 18px 42px;gap:10px}.site .brv-why-cover-icon{width:58px;height:58px}.site .brv-why-toggle{width:28px;height:28px;font-size:21px}.site .brv-why-detail-inner{padding:24px 36px 26px 42px}.site .brv-why-detail dl>div{grid-template-columns:92px 1fr}.site .brv-why-checks span{width:22px;height:22px}.site .brv-detail-finder-row{grid-template-columns:1fr}.site .brv-detail-finder button{width:100%}.site .brv-detail-panel dl>div{grid-template-columns:1fr;gap:2px}.site .brv-detail-panel dd{text-align:start}}
-@media(prefers-reduced-motion:reduce){.site .brv-why-cover,.site .brv-why-detail,.site .brv-card,.site .brv-card-accent,.site .brv-card-image{transition:none}.site .brv-why-cover-icon img{animation:none}}
+@media(prefers-reduced-motion:reduce){.site .brv-why-cover,.site .brv-why-detail,.site .brv-card,.site .brv-card-reveal,.site .brv-card-image{transition:none}.site .brv-why-cover-icon img{animation:none}}
 @media(max-width:600px){.site .brv-why-card{display:flex;flex-direction:column-reverse;--brv-slant:22px}.site .brv-why-card:not(.is-open) .brv-why-detail{height:0;padding-bottom:0;visibility:hidden}.site .brv-why-cover{width:100%;height:128px;min-height:128px;padding:18px 34px;gap:14px}.site .brv-why-card.is-open .brv-why-cover{clip-path:polygon(var(--brv-slant) 0,100% 0,calc(100% - var(--brv-slant)) 100%,0 100%)}.site .brv-why-cover-icon{width:72px;height:72px}.site .brv-why-card.is-open .brv-why-cover-copy,.site .brv-why-card.is-open .brv-why-cover-icon{opacity:1;transform:none;scale:1}.site .brv-why-detail{width:100%}.site .brv-why-detail-inner{padding:22px 34px}.site .brv-why-close{right:20px}}
 /* Match the supplied Why Bravero card reference. */
 @font-face{font-family:"Bravero Sport";src:url("/fonts/bravero-sport.woff") format("woff");font-display:swap}
@@ -200,3 +204,5 @@
 @media(max-width:600px){.site .brv-why-card>.brv-why-detail{overflow:visible}.site .brv-why-card:not(.is-open) .brv-why-detail{height:0}.site .brv-why-cover{height:128px;min-height:128px}.site .brv-why-card.is-open .brv-why-cover{clip-path:none}.site .brv-why-detail-inner{padding:22px 34px}.site .brv-why-more>div{margin:0;padding:0}.site .brv-why-detail [data-brv-row]{translate:none}.site .brv-why-close{display:block}}
 @media(prefers-reduced-motion:reduce){.site .brv-why-disc-spin,.site .brv-why-scan,.site .brv-why-wave path:first-child{animation:none!important}}
 .site .brv-why-detail>.brv-why-shape{filter:drop-shadow(0 4px 12px rgba(15,26,36,.16))}
+
+@media(max-width:640px){.site .brv-range-grid,.site .brv-range-grid-featured{grid-template-columns:minmax(0,1fr)}}

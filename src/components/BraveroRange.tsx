@@ -1,28 +1,40 @@
 "use client";
 
-import { useId, useState } from "react";
+import { useEffect, useId, useRef, useState } from "react";
 import Link from "next/link";
 import type { Lang } from "@/lib/i18n";
 import { rangeCopy, rangeGroups, rangeProducts, type RangeProduct, type RangeGroup } from "@/lib/range";
-
-const shape = "M284.61 10.72L1482.56 10.72A75.78 75.78 0 0 1 1555.44 107.28L1436.87 523.20A161.06 161.06 0 0 1 1281.97 640.10L530.60 640.10A58.54 58.54 0 0 1 492.70 626.18L455.84 594.87A59.40 59.40 0 0 0 417.38 580.74L69.38 580.74A55.19 55.19 0 0 1 15.89 511.93L108.62 147.53A181.60 181.60 0 0 1 284.61 10.72Z";
-const accent = "M16 512L109 148M16 512C10 546 27 581 69 581H417C461 581 475 630 531 640";
+import { rangeCardAccent, rangeCardShape, rangeCardSpine } from "@/lib/rangeCardPaths";
 
 function RangeCard({ product, lang, view }: { product: RangeProduct; lang: Lang; view: string }) {
   const id = useId().replaceAll(":", "");
   const name = `${product.line1} ${product.line2}`;
-  const small = name.length > 19;
+  const titleRef = useRef<SVGTextElement>(null);
+  useEffect(() => {
+    let active = true;
+    const size = product.featured ? 78 : 94;
+    document.fonts.ready.then(() => {
+      const title = titleRef.current;
+      if (!active || !title) return;
+      const width = Math.max(...Array.from(title.querySelectorAll("tspan"), (line) => line.getComputedTextLength()));
+      if (width > 560) title.setAttribute("font-size", (size * 560 / width).toFixed(1));
+    });
+    return () => { active = false; };
+  }, [product.featured, product.line1, product.line2]);
   return <Link className={`brv-card${product.featured ? " brv-card-featured" : ""}`} href={`/${lang}/range/${product.slug}`} aria-label={`${name} — ${view}`}>
     <svg viewBox="0 0 1584 671" aria-hidden="true" focusable="false">
-      <defs><clipPath id={`clip-${id}`}><path d={shape} /></clipPath></defs>
-      <path className="brv-card-fill" d={shape} />
-      <path className="brv-card-outline" d={shape} />
-      <path className="brv-card-accent" d={accent} pathLength="1" />
-      {product.image && <image className="brv-card-image" href={product.image} x="840" y="120" width="620" height="500" preserveAspectRatio="xMidYMid meet" clipPath={`url(#clip-${id})`} />}
-      <text className="brv-card-name" x="228" y="295" fontSize={small ? 74 : 94}>
-        <tspan x="228">{product.line1}</tspan><tspan className="brv-card-name-accent" x="196" dy="1.2em">{product.line2}</tspan>
+      <defs>
+        <clipPath id={`clip-${id}`}><path d={rangeCardShape} /></clipPath>
+        <mask id={`reveal-${id}`} maskUnits="userSpaceOnUse" x="0" y="0" width="1584" height="671"><path className="brv-card-reveal" d={rangeCardSpine} pathLength="1" /></mask>
+      </defs>
+      <path className="brv-card-fill" d={rangeCardShape} />
+      <path className="brv-card-outline" d={rangeCardShape} />
+      {product.image && <image className="brv-card-image" href={product.image} x="840" y="160" width="600" height="440" preserveAspectRatio="xMidYMid meet" clipPath={`url(#clip-${id})`} />}
+      <text ref={titleRef} className="brv-card-name" x="235" y="300" fontSize={product.featured ? 78 : 94}>
+        <tspan x="235">{product.line1}</tspan><tspan className="brv-card-name-accent" x="197" dy="1.2em">{product.line2}</tspan>
       </text>
       <text className="brv-card-more" x="160" y="490">{view} ›</text>
+      <path className="brv-card-accent" d={rangeCardAccent} mask={`url(#reveal-${id})`} />
     </svg>
   </Link>;
 }
