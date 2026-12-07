@@ -59,7 +59,7 @@
 .site .brv-why-detail-base{opacity:0;transform:translateX(-10px);transition:opacity .18s,transform .2s}
 .site .brv-why-card.is-open .brv-why-detail-base{opacity:1;transform:none;transition:opacity .3s .15s,transform .4s .15s}
 .site .brv-why-more{display:grid;grid-template-rows:0fr;transition:grid-template-rows .42s cubic-bezier(.4,0,.2,1)}
-.site .brv-why-more>div{min-height:0;overflow:hidden}
+.site .brv-why-more>div{min-height:0;overflow:hidden;margin:0 calc(-1 * var(--brv-detail-pad-r,168px)) 0 -50px;padding:0 var(--brv-detail-pad-r,168px) 0 50px}
 .site .brv-why-more-inner{display:grid;gap:18px}
 .site .brv-why-card.is-open .brv-why-more{grid-template-rows:1fr;transition:grid-template-rows .6s cubic-bezier(.22,1,.36,1)}
 .site .brv-why-detail dl{margin:18px 0 0}
@@ -166,3 +166,39 @@
 @media(max-width:600px){.site .brv-range-grid,.site .brv-range-grid-featured,.site .brv-range-compact .brv-range-grid{grid-template-columns:1fr}.site .brv-range-group{margin-top:32px}.site .brv-range-chips{flex-wrap:nowrap;width:100%;overflow-x:auto;padding-bottom:8px}.site .brv-range-chips button{flex:none}.site .brv-why-cover{min-height:128px;padding:18px 34px 18px 42px;gap:10px}.site .brv-why-cover-icon{width:58px;height:58px}.site .brv-why-toggle{width:28px;height:28px;font-size:21px}.site .brv-why-detail-inner{padding:24px 36px 26px 42px}.site .brv-why-detail dl>div{grid-template-columns:92px 1fr}.site .brv-why-checks span{width:22px;height:22px}.site .brv-detail-finder-row{grid-template-columns:1fr}.site .brv-detail-finder button{width:100%}.site .brv-detail-panel dl>div{grid-template-columns:1fr;gap:2px}.site .brv-detail-panel dd{text-align:start}}
 @media(prefers-reduced-motion:reduce){.site .brv-why-cover,.site .brv-why-detail,.site .brv-card,.site .brv-card-accent,.site .brv-card-image{transition:none}.site .brv-why-cover-icon img{animation:none}}
 @media(max-width:600px){.site .brv-why-card{display:flex;flex-direction:column-reverse;--brv-slant:22px}.site .brv-why-card:not(.is-open) .brv-why-detail{height:0;padding-bottom:0;visibility:hidden}.site .brv-why-cover{width:100%;height:128px;min-height:128px;padding:18px 34px;gap:14px}.site .brv-why-card.is-open .brv-why-cover{clip-path:polygon(var(--brv-slant) 0,100% 0,calc(100% - var(--brv-slant)) 100%,0 100%)}.site .brv-why-cover-icon{width:72px;height:72px}.site .brv-why-card.is-open .brv-why-cover-copy,.site .brv-why-card.is-open .brv-why-cover-icon{opacity:1;transform:none;scale:1}.site .brv-why-detail{width:100%}.site .brv-why-detail-inner{padding:22px 34px}.site .brv-why-close{right:20px}}
+/* Match the supplied Why Bravero card reference. */
+@font-face{font-family:"Bravero Sport";src:url("/fonts/bravero-sport.woff") format("woff");font-display:swap}
+@font-face{font-family:"Bravero Sport Medium";src:url("/fonts/bravero-sport-medium.woff") format("woff");font-display:swap}
+.site .brv-why{background:#1b2d41;color:#b5c1d1}
+.site .brv-why-intro h2{color:#f9fafb}
+.site .brv-why-intro>p:last-child{color:#b5c1d1}
+.site .brv-why-shape{position:absolute;inset:0;width:100%;height:100%;overflow:visible;z-index:0;pointer-events:none}
+.site .brv-why-shape-body{fill:#fff}
+.site .brv-why-shape-edge{fill:var(--accent)}
+.site .brv-why-cover .brv-why-shape-body{fill:#10181f}
+.site .brv-why-card>.brv-why-detail{padding:0;clip-path:none;background:transparent;isolation:isolate}
+.site .brv-why-card:not(.is-open) .brv-why-detail{height:160px}
+.site .brv-why-detail-inner{z-index:1;background:transparent;padding:22px var(--brv-detail-pad-r,168px) 22px 70px}
+.site .brv-why-detail [data-brv-row]{translate:var(--brv-row-shift,0px) 0}
+.site .brv-why-detail-base>p:last-child{margin:9px 0 0;color:#4a5868;font-size:14px;line-height:1.5}
+.site .brv-why-category{font-family:"Bravero Sport Medium",var(--font-body);font-weight:400;font-size:11.5px;text-transform:uppercase}
+.site .brv-why-category::before{content:"";display:inline-block;width:14px;height:4px;margin-inline-end:9px;vertical-align:middle;border-radius:2px;background:var(--accent);transform:skewX(-25deg)}
+.site .brv-why-detail h3{font-family:"Bravero Sport",var(--font-head);font-weight:400;font-style:normal;letter-spacing:0}
+.site .brv-why-detail dl>div{grid-template-columns:84px minmax(0,1fr);padding:8px 0}
+.site .brv-why-proof strong{font-family:"Bravero Sport",var(--font-head);font-weight:400;font-size:46px;letter-spacing:0}
+.site .brv-why-proof small{font-family:"Bravero Sport Medium",var(--font-body);font-weight:400;font-size:17px}
+.site .brv-why-cover{height:160px;min-height:160px;clip-path:none;background:transparent!important;isolation:isolate}
+.site .brv-why-card.is-open .brv-why-cover{clip-path:polygon(100% 0,110% 0,110% 100%,100% 100%)}
+.site .brv-why-cover-icon,.site .brv-why-cover-copy{position:relative;z-index:1}
+.site .brv-why-cover-copy strong{font-family:"Bravero Sport",var(--font-head);font-weight:400;font-style:normal;letter-spacing:0}
+.site .brv-why-cover-copy>span{font-size:14px;font-weight:600}
+.site .brv-why-visual-fit{display:flex;align-items:center;gap:14px}
+.site .brv-why-visual-fit svg{flex:none}
+.site .brv-why-cal-copy{display:grid;gap:3px;max-width:170px}
+.site .brv-why-cal-copy b{font-family:"Bravero Sport",var(--font-head);font-size:18px;font-weight:400;line-height:1.05;color:#0f1a24}
+.site .brv-why-cal-copy span{color:#6a7684;font-size:11.5px;font-weight:600;line-height:1.35}
+.site .brv-why-detail a{justify-self:start;gap:14px;padding:0 12px 0 22px;font-family:"Bravero Sport Medium",var(--font-body);font-weight:400;font-size:12px;letter-spacing:.05em;text-transform:uppercase}
+.site .brv-why-detail a span{display:grid;place-items:center;width:26px;height:24px;clip-path:polygon(5px 0,100% 0,calc(100% - 5px) 100%,0 100%);background:var(--accent);color:#0f1a24;font-size:22px;line-height:1}
+.site .brv-why-close{display:none}
+@media(max-width:600px){.site .brv-why-card>.brv-why-detail{overflow:visible}.site .brv-why-card:not(.is-open) .brv-why-detail{height:0}.site .brv-why-cover{height:128px;min-height:128px}.site .brv-why-card.is-open .brv-why-cover{clip-path:none}.site .brv-why-detail-inner{padding:22px 34px}.site .brv-why-more>div{margin:0;padding:0}.site .brv-why-detail [data-brv-row]{translate:none}.site .brv-why-close{display:block}}
+@media(prefers-reduced-motion:reduce){.site .brv-why-disc-spin,.site .brv-why-scan,.site .brv-why-wave path:first-child{animation:none!important}}
